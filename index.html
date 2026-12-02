@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIMPEL Kelurahan Blandongan - Kota Pasuruan</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -315,9 +316,9 @@
                 <i class="fa-solid fa-floppy-disk"></i>
                 <span>Simpan ke Register & Cloud</span>
               </button>
-              <button type="button" onclick="window.print()" class="py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
-                <i class="fa-solid fa-print"></i>
-                <span>Cetak / PDF</span>
+              <button type="button" onclick="downloadDirectPdf(this)" class="py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Unduh PDF</span>
               </button>
             </div>
           </div>
@@ -339,14 +340,18 @@
               </button>
             </div>
 
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="exportToWordDoc()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="exportToWordDoc()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
                 <i class="fa-solid fa-file-word"></i>
-                <span>Unduh Word (.doc)</span>
+                <span>Word (.doc)</span>
               </button>
-              <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+              <button type="button" onclick="downloadDirectPdf(this)" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
                 <i class="fa-solid fa-file-pdf"></i>
-                <span>Cetak / Simpan PDF</span>
+                <span>Unduh PDF</span>
+              </button>
+              <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition" title="Cetak langsung ke printer">
+                <i class="fa-solid fa-print"></i>
+                <span>Cetak</span>
               </button>
             </div>
           </div>
@@ -1450,7 +1455,8 @@
       setElText('docTglSurat', formatIndoDate(tglSuratRaw));
 
       if (pejabatVal === 'sekkel') {
-        setElText('docJabatan', 'a.n. LURAH BLANDONGAN\nSekretaris Kelurahan');
+        setElText('docJabatan', 'a.n. LURAH BLANDONGAN
+Sekretaris Kelurahan');
         setElText('docPejabatNama', 'MASDUKI, SE. MM');
         setElText('docPejabatPangkat', 'Penata');
         setElText('docPejabatNip', 'NIP. 19811208 200311 1 001');
@@ -1918,6 +1924,74 @@
       showToast('Data register dihapus', 'info');
     }
 
+    // UNDUH PDF LANGSUNG PRESISI 1 HALAMAN A4 (html2pdf.js)
+    async function downloadDirectPdf(btnEl) {
+      if (typeof html2pdf === 'undefined') {
+        showToast('Library PDF sedang dimuat, silakan coba beberapa detik lagi.', 'warning');
+        return;
+      }
+
+      const paper = document.getElementById('printablePaper');
+      if (!paper) return;
+
+      const nama = (document.getElementById('inpNama').value || 'Warga').trim().replace(/\s+/g, '_');
+      const srv = SERVICES[currentTemplate] || SERVICES.ktp;
+      const filename = `${srv.short}_${nama}.pdf`;
+
+      const origHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Membuat PDF...</span>';
+      }
+
+      const origBoxShadow = paper.style.boxShadow;
+      const origBorder = paper.style.border;
+      const origMinHeight = paper.style.minHeight;
+      const origMargin = paper.style.margin;
+
+      try {
+        paper.style.boxShadow = 'none';
+        paper.style.border = 'none';
+        paper.style.margin = '0';
+        paper.style.minHeight = '296mm';
+
+        const opt = {
+          margin: 0,
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: paper.scrollWidth
+          },
+          jsPDF: {
+            unit: 'mm',
+            format: 'a4',
+            orientation: 'portrait'
+          },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+
+        await html2pdf().set(opt).from(paper).save();
+        showToast('File PDF A4 presisi berhasil diunduh!', 'success');
+      } catch (err) {
+        console.error('PDF Export Error:', err);
+        showToast('Gagal membuat PDF: ' + err.message, 'warning');
+      } finally {
+        paper.style.boxShadow = origBoxShadow;
+        paper.style.border = origBorder;
+        paper.style.minHeight = origMinHeight;
+        paper.style.margin = origMargin;
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = origHtml;
+        }
+      }
+    }
+
     // EXPORT WORD (.DOC) RAPI DENGAN LOGO PNG & GARIS KOP GANDA
     async function exportToWordDoc() {
       const paperClone = document.getElementById('printablePaper').cloneNode(true);
@@ -1981,7 +2055,8 @@
       // 3. Pastikan baris jabatan penandatangan (a.n. LURAH) pakai <br> agar tidak menyatu
       const jabEl = paperClone.querySelector('#docJabatan');
       if (jabEl) {
-        jabEl.innerHTML = jabEl.innerText.replace(/\n/g, '<br>');
+        jabEl.innerHTML = jabEl.innerText.replace(/
+/g, '<br>');
       }
 
       const htmlDoc = `
@@ -2036,7 +2111,7 @@
         </html>
       `;
 
-      const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword' });
+      const blob = new Blob(['﻿', htmlDoc], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -2078,7 +2153,8 @@
         `"${r.keperluan.replace(/"/g, '""')}"`,
         `"${r.pejabat}"`
       ]);
-      const csvContent = 'data:text/csv;charset=utf-8,\ufeff' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const csvContent = 'data:text/csv;charset=utf-8,﻿' + [headers.join(','), ...rows.map(e => e.join(','))].join('
+');
       const link = document.createElement('a');
       link.setAttribute('href', encodeURI(csvContent));
       link.setAttribute('download', `Buku_Register_Lengkap_Blandongan_${new Date().toISOString().split('T')[0]}.csv`);
