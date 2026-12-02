@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMPEL Kelurahan Blandongan - Kota Pasuruan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif-doc {
+      font-family: 'Tinos', 'Times New Roman', serif;
+    }
+    .kop-arial {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .kop-divider {
+      border-top: 3.5px solid #000000;
+      border-bottom: 1px solid #000000;
+      height: 5px;
+      margin: 6px 0 14px 0;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 15mm 15mm 18mm;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printWrapper {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #printablePaper {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- HEADER NAVIGASI UTAMA -->
+  <header class="no-print sticky top-0 z-40 bg-emerald-950 text-white border-b border-emerald-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-inner">
+          <i class="fa-solid fa-landmark text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">SIMPEL BLANDONGAN</h1>
+          <p class="text-[11px] text-emerald-300 font-medium">Sistem Pelayanan Administrasi Kelurahan &bull; Kota Pasuruan</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Tab Navigasi -->
+        <nav class="flex items-center bg-emerald-900/80 p-1 rounded-2xl border border-emerald-800">
+          <button type="button" id="nav-pelayanan" onclick="switchMainTab('pelayanan')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-900 shadow-sm flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-signature"></i>
+            <span>Loket Pelayanan</span>
+          </button>
+          <button type="button" id="nav-register" onclick="switchMainTab('register')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:bg-emerald-800 flex items-center gap-2 transition">
+            <i class="fa-solid fa-book"></i>
+            <span>Buku Register</span>
+            <span id="badgeRegisterCount" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-emerald-600 text-white">0</span>
+          </button>
+        </nav>
+
+        <!-- Status API Backend -->
+        <button type="button" onclick="openGDriveModal()" class="hidden md:flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-700/80 text-xs font-semibold transition" title="Pengaturan Endpoint Google Apps Script">
+          <span id="gdriveDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="gdriveBadgeText">API Cloud: Terhubung</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- ==================== TAB 1: LOKET PELAYANAN ==================== -->
+    <section id="tab-pelayanan" class="space-y-5">
+
+      <!-- GRID PILIHAN 20 LAYANAN ADMINISTRASI -->
+      <div class="no-print bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <i class="fa-solid fa-grid-2 text-emerald-600"></i>
+            Pilih Jenis Layanan Administrasi (20 Layanan Tersedia)
+          </h2>
+          <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+            Kode Instansi: 423.303.1
+          </span>
+        </div>
+        <div id="templateButtonsGrid" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2"></div>
+      </div>
+
+      <!-- AREA KERJA: FORMULIR (KIRI) & PRATINJAU KERTAS A4 (KANAN) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- PANEL KIRI: FORMULIR PENGISIAN DATA -->
+        <div class="no-print lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 bg-gradient-to-r from-emerald-900 to-emerald-800 text-white flex items-center justify-between">
+            <div>
+              <span id="formBadgeShort" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-500/30 border border-emerald-400/40 uppercase">KTP</span>
+              <h3 id="formServiceTitle" class="text-sm font-bold mt-1">Pengantar KTP</h3>
+            </div>
+            <button type="button" onclick="resetFormFields()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 transition" title="Bersihkan Form">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <div class="p-4 space-y-4 max-h-[78vh] overflow-y-auto">
+            <!-- Nomor & Tanggal Surat -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nomor Surat Register *</label>
+                <input type="text" id="inpNoSurat" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs font-mono font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal Surat *</label>
+                <input type="date" id="inpTglSurat" onchange="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. Pengantar RT/RW <span class="text-slate-400 font-normal">(Opsional)</span></label>
+                <input type="text" id="inpNoPengantarRt" placeholder="Kosongkan jika tanpa pengantar" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tgl. Pengantar RT/RW <span class="text-slate-400 font-normal">(Opsional)</span></label>
+                <input type="date" id="inpTglPengantarRt" onchange="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+            </div>
+
+            <!-- Identitas Pemohon / Pelapor -->
+            <div class="space-y-2.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 border-b border-slate-100 pb-1">
+                Data Identitas Pemohon / Pelapor
+              </div>
+
+              <!-- FITUR SCAN / UPLOAD FOTO KTP OTOMATIS -->
+              <div class="p-3 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <i class="fa-solid fa-camera"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-emerald-950">Isi Otomatis dari Foto KTP</div>
+                    <div id="ocrStatusText" class="text-[10px] text-emerald-700 font-medium leading-tight">Jepret kamera HP atau pilih foto KTP</div>
+                  </div>
+                </div>
+                <label id="btnScanKtpLabel" class="cursor-pointer px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 shrink-0 transition">
+                  <i id="ocrSpinnerIcon" class="fa-solid fa-id-card"></i>
+                  <span id="ocrBtnText">Foto / Upload KTP</span>
+                  <input type="file" id="inpFotoKtp" accept="image/*" capture="environment" onchange="handleScanKtpUpload(event)" class="hidden">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">NIK (16 Digit)</label>
+                  <input type="text" id="inpNik" maxlength="16" placeholder="357503xxxxxxxxxx" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor KK</label>
+                  <input type="text" id="inpKk" maxlength="16" placeholder="357503xxxxxxxxxx" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Lengkap (Sesuai KTP) *</label>
+                <input type="text" id="inpNama" placeholder="Nama Lengkap Pemohon" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs font-bold uppercase bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tempat Lahir</label>
+                  <input type="text" id="inpTmpLahir" value="Pasuruan" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tanggal Lahir</label>
+                  <input type="date" id="inpTglLahir" onchange="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jenis Kelamin</label>
+                  <select id="inpJk" onchange="updateLivePreview()" class="w-full px-2 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none">
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Agama</label>
+                  <select id="inpAgama" onchange="updateLivePreview()" class="w-full px-2 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none">
+                    <option value="Islam">Islam</option>
+                    <option value="Kristen">Kristen</option>
+                    <option value="Katolik">Katolik</option>
+                    <option value="Hindu">Hindu</option>
+                    <option value="Buddha">Buddha</option>
+                    <option value="Khonghucu">Khonghucu</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status Kawin</label>
+                  <select id="inpKawin" onchange="updateLivePreview()" class="w-full px-2 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none">
+                    <option value="Kawin">Kawin</option>
+                    <option value="Belum Kawin">Belum Kawin</option>
+                    <option value="Cerai Hidup">Cerai Hidup</option>
+                    <option value="Cerai Mati">Cerai Mati</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Pekerjaan</label>
+                  <input type="text" id="inpPekerjaan" placeholder="Wiraswasta / Karyawan Swasta" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kewarganegaraan</label>
+                  <input type="text" id="inpWargaNegara" value="Indonesia" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-8">
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alamat Jalan / Dusun / Gang</label>
+                  <input type="text" id="inpAlamat" placeholder="Jl. Ir. H. Juanda" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">RT</label>
+                  <input type="text" id="inpRt" maxlength="3" placeholder="001" oninput="updateLivePreview()" class="w-full px-2 py-1.5 text-xs text-center font-mono bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">RW</label>
+                  <input type="text" id="inpRw" maxlength="3" placeholder="002" oninput="updateLivePreview()" class="w-full px-2 py-1.5 text-xs text-center font-mono bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- Area Variabel Dinamis (SKTM PIP, Usaha, Keramaian, Domisili, Lembaga) -->
+            <div id="dynamicFieldsArea"></div>
+
+            <!-- Keperluan & Penandatangan -->
+            <div class="space-y-3 pt-2 border-t border-slate-100">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Pilih Keperluan Standar</label>
+                <select id="selKeperluanPreset" onchange="applyPresetKeperluan()" class="w-full px-2.5 py-1.5 text-xs bg-emerald-50/70 border border-emerald-200 rounded-lg text-slate-800 outline-none"></select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Redaksi Keperluan di Surat</label>
+                <textarea id="inpKeperluanManual" rows="2" oninput="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Pejabat Penandatangan</label>
+                <select id="selPejabat" onchange="updateLivePreview()" class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none">
+                  <option value="lurah">LURAH BLANDONGAN (H. SAIPUDIN JUHRI, SE)</option>
+                  <option value="sekkel">a.n. LURAH BLANDONGAN - Sekretaris Kelurahan (MASDUKI, SE. MM)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi Utama -->
+            <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row gap-2">
+              <button type="button" onclick="saveToRegister()" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Simpan ke Register & Cloud</span>
+              </button>
+              <button type="button" onclick="window.print()" class="py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-print"></i>
+                <span>Cetak</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL KANAN: PRATINJAU DOKUMEN KEDINASAN A4 -->
+        <div class="lg:col-span-7 space-y-3">
+
+          <!-- Toolbar Atas Pratinjau -->
+          <div class="no-print bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+                <i class="fa-regular fa-image text-emerald-700"></i>
+                <span>Ganti Logo Kop</span>
+                <input type="file" accept="image/*" onchange="handleCustomLogoUpload(event)" class="hidden">
+              </label>
+              <button type="button" id="btnResetLogo" onclick="resetCustomLogo()" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                Reset Logo
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="exportToWordDoc()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-file-word"></i>
+                <span>Unduh Word (.doc)</span>
+              </button>
+              <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-print"></i>
+                <span>Cetak Dokumen</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- LEMBAR KERTAS SURAT A4 -->
+          <div id="printWrapper" class="bg-slate-200/70 p-2 sm:p-5 rounded-2xl overflow-x-auto">
+            <div id="printablePaper" class="bg-white mx-auto shadow-lg border border-slate-300 text-black" style="width: 210mm; min-height: 297mm; padding: 14mm 18mm 18mm 20mm;">
+
+              <!-- KOP SURAT RESMI PEMERINTAH KOTA PASURUAN -->
+              <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td style="width: 102px; text-align: center; vertical-align: middle; padding-right: 10px;">
+                    <svg id="defaultPasuruanLogoSvg" viewBox="0 0 220 265" width="90" height="108" xmlns="http://www.w3.org/2000/svg" style="display: block; margin: 0 auto;">
+                      <ellipse cx="110" cy="128" rx="96" ry="118" fill="#d9232e" stroke="#111" stroke-width="2.5"/>
+                      <ellipse cx="110" cy="128" rx="88" ry="110" fill="#ffffff" stroke="#111" stroke-width="2"/>
+                      <ellipse cx="110" cy="128" rx="81" ry="103" fill="#008476" stroke="#111" stroke-width="2.5"/>
+                      <polygon points="110,32 116,49 134,49 119,60 125,77 110,66 95,77 101,60 86,49 104,49" fill="#fff200" stroke="#111" stroke-width="2"/>
+                      <path d="M42,135 Q110,72 178,135" fill="none" stroke="#111" stroke-width="2"/>
+                      <path d="M35,148 Q50,141 65,148 T95,148 T125,148 T155,148 T185,148" fill="none" stroke="#111" stroke-width="2"/>
+                      <rect x="101" y="88" width="18" height="68" rx="4" fill="#fff200" stroke="#111" stroke-width="2"/>
+                      <line x1="110" y1="92" x2="110" y2="152" stroke="#111" stroke-width="1.5"/>
+                      <rect x="85" y="156" width="50" height="8" fill="#fff200" stroke="#111" stroke-width="2"/>
+                      <rect x="75" y="164" width="70" height="8" fill="#fff200" stroke="#111" stroke-width="2"/>
+                      <rect x="65" y="172" width="90" height="9" fill="#fff200" stroke="#111" stroke-width="2"/>
+                      <path d="M68,188 Q36,130 68,62" fill="none" stroke="#fff200" stroke-width="5"/>
+                      <path d="M152,188 Q184,130 152,62" fill="none" stroke="#ffffff" stroke-width="5"/>
+                      <circle cx="52" cy="145" r="6" fill="#fff200" stroke="#111" stroke-width="1.5"/>
+                      <circle cx="48" cy="125" r="6" fill="#fff200" stroke="#111" stroke-width="1.5"/>
+                      <circle cx="50" cy="105" r="6" fill="#fff200" stroke="#111" stroke-width="1.5"/>
+                      <circle cx="56" cy="85" r="6" fill="#fff200" stroke="#111" stroke-width="1.5"/>
+                      <circle cx="168" cy="145" r="7" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+                      <circle cx="172" cy="125" r="7" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+                      <circle cx="170" cy="105" r="7" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+                      <circle cx="164" cy="85" r="7" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+                      <path d="M46,192 Q110,178 174,192 L168,210 Q110,196 52,210 Z" fill="#ffffff" stroke="#111" stroke-width="2"/>
+                      <text x="110" y="201" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111">SURA DIRA SATYA PATI</text>
+                      <polygon points="110,214 123,225 110,254 97,225" fill="#ffffff" stroke="#111" stroke-width="2"/>
+                      <polygon points="110,214 110,254 97,225" fill="#d9232e"/>
+                    </svg>
+                    <img id="kopLogoImg" src="" alt="Logo Instansi" style="display: none; width: 92px; height: 108px; object-fit: contain; margin: 0 auto;">
+                  </td>
+                  <td class="kop-arial" style="text-align: center; vertical-align: middle;">
+                    <div style="font-size: 13.5pt; font-weight: bold; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA PASURUAN</div>
+                    <div style="font-size: 13.5pt; font-weight: bold; letter-spacing: 0.5px; line-height: 1.2;">KECAMATAN BUGUL KIDUL</div>
+                    <div style="font-size: 17.5pt; font-weight: 900; letter-spacing: 1px; line-height: 1.25; margin-top: 1px;">KELURAHAN BLANDONGAN</div>
+                    <div style="font-size: 10pt; line-height: 1.3; margin-top: 2px;">Jalan Ir. H. Juanda Nomor 94, Pasuruan, Jawa Timur 67128,</div>
+                    <div style="font-size: 9.5pt; line-height: 1.3;">Laman <span style="color: #0000ee; text-decoration: underline;">www.pasuruankota.go.id</span>, pos-el.kelurahanblandonganjaya@gmail.com</div>
+                  </td>
+                </tr>
+              </table>
+
+              <div class="kop-divider"></div>
+
+              <!-- JUDUL & NOMOR SURAT -->
+              <div class="font-serif-doc" style="text-align: center; margin-top: 10px; margin-bottom: 16px;">
+                <div id="docTitle" style="font-size: 13.5pt; font-weight: bold; text-decoration: underline; letter-spacing: 0.4px; text-transform: uppercase;">SURAT PENGANTAR KTP</div>
+                <div style="font-size: 11.5pt; margin-top: 2px;">Nomor: <span id="docNoSurat">470 / 001 / 423.303.1 / 2026</span></div>
+              </div>
+
+              <!-- PEMBUKA SURAT -->
+              <div class="font-serif-doc" style="font-size: 12pt; line-height: 1.55;">
+                <p style="text-indent: 32px; text-align: justify; margin-bottom: 10px;">
+                  Yang bertanda tangan di bawah ini Lurah Blandongan, Kecamatan Bugul Kidul, Kota Pasuruan, menerangkan dengan sebenarnya bahwa:
+                </p>
+
+                <!-- TABEL BIODATA PEMOHON -->
+                <table id="docApplicantTable" style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-bottom: 12px; font-size: 12pt; line-height: 1.45;">
+                  <tr>
+                    <td style="width: 175px; padding: 2px 0; vertical-align: top;">Nama Lengkap</td>
+                    <td style="width: 16px; text-align: center; vertical-align: top;">:</td>
+                    <td id="docNama" style="font-weight: bold; text-transform: uppercase;">-</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 0; vertical-align: top;">NIK</td>
+                    <td style="text-align: center; vertical-align: top;">:</td>
+                    <td id="docNik">-</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 0; vertical-align: top;">Nomor Kartu Keluarga</td>
+                    <td style="text-align: center; vertical-align: top;">:</td>
+                    <td id="docKk">-</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 0; vertical-align: top;">Tempat, Tanggal Lahir</td>
+                    <td style="text-align: center; vertical-align: top;">:</td>
+                    <td id="docTtl">-</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 0; vertical-align: top;">Jenis Kelamin</td>
+                    <td style="text-align: center; vertical-align: top;">:</td>
+                    <td id="docJk">Laki-laki</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 0; vertical-align: top;">Agama</td>
+                    <td style="text-align: center; vertical-align: top;">:</td>
+                    <td id="docAgama">Islam</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 0; vertical-align: top;">Status Perkawinan</td>
+                    <td style="text-align: center; vertical-align: top;">:</td>
+                    <td id="docKawin">Kawin</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 0; vertical-align: top;">Pekerjaan</td>
+                    <td style="text-align: center; vertical-align: top;">:</td>
+                    <td id="docPekerjaan">-</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 0; vertical-align: top;">Kewarganegaraan</td>
+                    <td style="text-align: center; vertical-align: top;">:</td>
+                    <td id="docWargaNegara">Indonesia</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 0; vertical-align: top;">Alamat</td>
+                    <td style="text-align: center; vertical-align: top;">:</td>
+                    <td id="docAlamat">-</td>
+                  </tr>
+                </table>
+
+                <!-- ISI NASKAH DINAMIS -->
+                <div id="docBodyArea" style="space-y: 8px;"></div>
+
+                <!-- PENUTUP SURAT -->
+                <p id="docClosingText" style="text-indent: 32px; text-align: justify; margin-top: 10px;">
+                  Demikian Surat Pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.
+                </p>
+
+                <!-- AREA TANDA TANGAN SAKSI / PIHAK TERKAIT -->
+                <div id="docWitnessSignArea"></div>
+
+                <!-- BLOK TANDA TANGAN TUNGGAL LURAH BLANDONGAN -->
+                <table style="width: 100%; border-collapse: collapse; margin-top: 22px;">
+                  <tr>
+                    <td style="width: 52%;"></td>
+                    <td style="width: 48%; text-align: center; vertical-align: top; font-size: 12pt; line-height: 1.4;">
+                      <div>Pasuruan, <span id="docTglSurat">-</span></div>
+                      <div id="docJabatan" style="font-weight: bold; margin-top: 2px;">LURAH BLANDONGAN</div>
+                      <div style="height: 68px;"></div>
+                      <div id="docPejabatNama" style="font-weight: bold; text-decoration: underline;">H. SAIPUDIN JUHRI, SE</div>
+                      <div id="docPejabatPangkat">Penata Tingkat I</div>
+                      <div id="docPejabatNip">NIP. 19681231 200212 1 037</div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BUKU REGISTER & CLOUD SYNC ==================== -->
+    <section id="tab-register" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Buku Register Pelayanan Kelurahan Blandongan</h2>
+          <p class="text-xs text-slate-500">Total Tercatat: <strong id="regTotalText" class="text-emerald-700">0</strong> Dokumen Pelayanan (18 Kolom Biodata Lengkap)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openGDriveModal()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-2 transition">
+            <i class="fa-brands fa-google-drive text-emerald-600"></i>
+            <span>Pengaturan API Cloud</span>
+          </button>
+          <button type="button" onclick="syncAllToGoogleDrive()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Sinkron Massal ke Sheets</span>
+          </button>
+          <button type="button" onclick="exportRegisterCSV()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Unduh Excel (.CSV)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Pencarian -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+        <input type="text" id="regSearch" oninput="renderRegisterTable()" placeholder="Cari berdasarkan Nama Pemohon, NIK, No. KK, atau Nomor Surat..." class="flex-1 px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500">
+        <select id="regFilterType" onchange="renderRegisterTable()" class="px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          <option value="ALL">Semua Jenis Layanan</option>
+        </select>
+      </div>
+
+      <!-- Tabel Arsip Register -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+              <th class="py-3 px-4">No</th>
+              <th class="py-3 px-4">Nomor Surat</th>
+              <th class="py-3 px-4">Tanggal</th>
+              <th class="py-3 px-4">Jenis Layanan</th>
+              <th class="py-3 px-4">Biodata Pemohon</th>
+              <th class="py-3 px-4">Alamat & Wilayah</th>
+              <th class="py-3 px-4">Keperluan</th>
+              <th class="py-3 px-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="registerTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PENGATURAN API GOOGLE APPS SCRIPT -->
+  <div id="gdriveModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <i class="fa-brands fa-google-drive text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">Pengaturan Koneksi Google Apps Script</h3>
+            <p class="text-[11px] text-slate-500">Backend API untuk Scan KTP AI &amp; Sinkronisasi Google Sheets</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeGDriveModal()" class="text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">URL Web App Google Apps Script (/exec)</label>
+          <input type="text" id="inpGDriveUrl" class="w-full px-3 py-2 font-mono text-[11px] bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+          <p class="text-[10px] text-slate-500 mt-1">Pastikan deployment Google Apps Script Anda diatur ke <strong>Execute as: Me</strong> dan <strong>Who has access: Anyone</strong>.</p>
+        </div>
+
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
+          <input type="checkbox" id="chkLockGDrive" checked class="w-4 h-4 text-emerald-600 rounded">
+          <span class="font-bold text-emerald-950">Kunci Endpoint API Secara Permanen</span>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-slate-100 gap-2">
+        <button type="button" onclick="testGDriveConnection()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          Uji Koneksi API
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeGDriveModal()" class="px-3.5 py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-semibold">Batal</button>
+          <button type="button" onclick="saveGDriveSettings()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+            Simpan &amp; Kunci
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // URL GOOGLE APPS SCRIPT WEB APP (/exec) UNTUK HOSTING GITHUB PAGES / STATIS
+    const DEFAULT_GDRIVE_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz5LKuhVMzKA4ewV311BQDuDqGWX0Ox0XrFRebGPWQXFwGqeM3F5VQAvHTOo1CYAxi2zA/exec";
+
+    // KONFIGURASI 20 LAYANAN KELURAHAN BLANDONGAN
+    const SERVICES = {
+      ktp: { name: 'Pengantar KTP', title: 'SURAT PENGANTAR KTP', klasifikasi: '470', code: '423.303.1', short: 'KTP', icon: 'fa-id-card' },
+      kk: { name: 'Pengantar KK', title: 'SURAT PENGANTAR KARTU KELUARGA', klasifikasi: '470', code: '423.303.1', short: 'KK', icon: 'fa-people-roof' },
+      kelahiran: { name: 'Keterangan Kelahiran', title: 'SURAT KETERANGAN KELAHIRAN', klasifikasi: '474.1', code: '423.303.1', short: 'KELAHIRAN', icon: 'fa-baby' },
+      kematian: { name: 'Keterangan Kematian', title: 'SURAT KETERANGAN KEMATIAN', klasifikasi: '474.3', code: '423.303.1', short: 'KEMATIAN', icon: 'fa-book-skull' },
+      pindah: { name: 'Keterangan Pindah Domisili', title: 'SURAT KETERANGAN PINDAH DOMISILI', klasifikasi: '475', code: '423.303.1', short: 'PINDAH', icon: 'fa-truck-moving' },
+      sktm: { name: 'Surat Keterangan Tidak Mampu (SKTM)', title: 'SURAT KETERANGAN TIDAK MAMPU', klasifikasi: '460', code: '423.303.1', short: 'SKTM / PIP', icon: 'fa-hand-holding-heart' },
+      dtks: { name: 'Rekomendasi Masuk DTKS', title: 'SURAT REKOMENDASI DTKS / BANSOS', klasifikasi: '460', code: '423.303.1', short: 'DTKS', icon: 'fa-users-gear' },
+      penghasilan: { name: 'Keterangan Penghasilan Informal', title: 'SURAT KETERANGAN PENGHASILAN', klasifikasi: '400', code: '423.303.1', short: 'PENGHASILAN', icon: 'fa-wallet' },
+      sku: { name: 'Surat Keterangan Usaha (SKU)', title: 'SURAT KETERANGAN USAHA', klasifikasi: '503', code: '423.303.1', short: 'SKU USAHA', icon: 'fa-store' },
+      skdu: { name: 'Surat Keterangan Domisili Usaha (SKDU)', title: 'SURAT KETERANGAN DOMISILI USAHA', klasifikasi: '510', code: '423.303.1', short: 'SKDU', icon: 'fa-shop' },
+      nikah: { name: 'Pengantar Pernikahan (N1-N4)', title: 'SURAT PENGANTAR PERNIKAHAN', klasifikasi: '474.2', code: '423.303.1', short: 'NIKAH', icon: 'fa-ring' },
+      belum_menikah: { name: 'Keterangan Belum Menikah', title: 'SURAT KETERANGAN BELUM MENIKAH', klasifikasi: '470', code: '423.303.1', short: 'BELUM NIKAH', icon: 'fa-user-tag' },
+      sporadik: { name: 'Sporadik / Riwayat Tanah', title: 'SURAT KETERANGAN RIWAYAT TANAH', klasifikasi: '590', code: '423.303.1', short: 'SPORADIK', icon: 'fa-map-location-dot' },
+      tidak_sengketa: { name: 'Keterangan Tanah Tidak Sengketa', title: 'SURAT KETERANGAN TANAH TIDAK SENGKETA', klasifikasi: '593', code: '423.303.1', short: 'TANAH AMAN', icon: 'fa-file-shield' },
+      ahli_waris: { name: 'Keterangan Ahli Waris', title: 'SURAT KETERANGAN AHLI WARIS', klasifikasi: '590', code: '423.303.1', short: 'AHLI WARIS', icon: 'fa-scale-balanced' },
+      skck: { name: 'Pengantar SKCK', title: 'SURAT PENGANTAR CATATAN KEPOLISIAN', klasifikasi: '300', code: '423.303.1', short: 'SKCK', icon: 'fa-shield-halved' },
+      beda_nama: { name: 'Keterangan Beda Nama / Identitas', title: 'SURAT KETERANGAN BEDA IDENTITAS', klasifikasi: '470', code: '423.303.1', short: 'BEDA NAMA', icon: 'fa-user-pen' },
+      keramaian: { name: 'Pengantar Izin Keramaian', title: 'SURAT PENGANTAR IZIN KERAMAIAN', klasifikasi: '300', code: '423.303.1', short: 'KERAMAIAN', icon: 'fa-bullhorn' },
+      domisili: { name: 'Surat Keterangan Domisili', title: 'SURAT KETERANGAN DOMISILI', klasifikasi: '470', code: '423.303.1', short: 'DOMISILI', icon: 'fa-house-user' },
+      domisili_lembaga: { name: 'Domisili Lembaga / Organisasi', title: 'SURAT KETERANGAN DOMISILI LEMBAGA', klasifikasi: '470', code: '423.303.1', short: 'DOM-LEMBAGA', icon: 'fa-building-columns' }
+    };
+
+    // PRESET KEPERLUAN 20 LAYANAN
+    const PRESET_KEPERLUAN = {
+      ktp: ["Pembuatan KTP-el pertama kali", "Penggantian KTP hilang", "Penggantian KTP rusak", "Perubahan elemen data pada KTP-el", "Perubahan alamat domisili", "Persyaratan administrasi pekerjaan", "Persyaratan administrasi perbankan"],
+      kk: ["Pembuatan Kartu Keluarga (KK) baru", "Perubahan data anggota keluarga", "Penambahan anggota keluarga (kelahiran)", "Pengurangan anggota keluarga (kematian / pindah)", "Pemisahan Kartu Keluarga (Pecah KK)", "Pengantian KK hilang atau rusak"],
+      kelahiran: ["Pengurusan penerbitan Akta Kelahiran di Dispendukcapil", "Pencatatan kelahiran anak", "Penambahan anak ke dalam Kartu Keluarga (KK)", "Persyaratan administrasi identitas anak"],
+      kematian: ["Pengurusan penerbitan Akta Kematian di Dispendukcapil", "Pembaruan Kartu Keluarga (KK) keluarga yang ditinggalkan", "Perubahan status perkawinan pasangan yang ditinggalkan", "Administrasi pensiun atau tunjangan", "Pengurusan klaim asuransi / perbankan", "Administrasi pembagian warisan"],
+      pindah: ["Pengurusan Surat Keterangan Pindah Warga Negara Indonesia (SKPWNI)", "Pindah domisili antarwilayah", "Pindah untuk bekerja / tugas kedinasan", "Pindah mengikuti keluarga / setelah menikah"],
+      sktm: ["Pengajuan Program Indonesia Pintar (PIP) / KIP Sekolah", "Pengajuan Beasiswa Pendidikan / KIP Kuliah", "Keringanan biaya pendidikan sekolah", "Bantuan biaya pengobatan / kesehatan", "Pengajuan bantuan sosial / pangan / perbaikan rumah", "Persyaratan bantuan hukum"],
+      dtks: ["Pengusulan data warga ke dalam Data Terpadu Kesejahteraan Sosial (DTKS)", "Fasilitasi pembaruan data sosial ekonomi keluarga", "Pendataan keluarga rentan untuk program perlindungan sosial", "Verifikasi / pemutakhiran data kesejahteraan sosial"],
+      penghasilan: ["Pengajuan bantuan pendidikan / beasiswa anak", "Persyaratan administrasi pengajuan KPR / perbankan", "Pengajuan pembiayaan usaha mikro", "Persyaratan administrasi bantuan sosial"],
+      sku: ["Persyaratan administrasi perizinan usaha (NIB / OSS)", "Pengajuan bantuan modal UMKM", "Pengajuan pembiayaan / Kredit Usaha Rakyat (KUR) perbankan", "Persyaratan administrasi kemitraan usaha"],
+      skdu: ["Keterangan lokasi tempat usaha resmi", "Persyaratan administrasi perbankan dan pembiayaan usaha", "Persyaratan administrasi kemitraan atau instansi terkait"],
+      nikah: ["Pengajuan kehendak pernikahan di Kantor Urusan Agama (KUA)", "Pengurusan dokumen calon pengantin (Model N1, N2, N4)", "Persyaratan rekomendasi nikah ke wilayah lain"],
+      belum_menikah: ["Persyaratan administrasi pernikahan", "Persyaratan pendaftaran beasiswa / pendidikan", "Persyaratan melamar pekerjaan / seleksi kedinasan (TNI/Polri/CPNS)"],
+      sporadik: ["Pendukung permohonan pendaftaran tanah pertama kali (PTSL / BPN)", "Penelusuran riwayat penguasaan dan kepemilikan tanah", "Kelengkapan berkas administrasi pertanahan"],
+      tidak_sengketa: ["Pendukung administrasi jual beli / hibah tanah", "Kelengkapan berkas permohonan pendaftaran sertifikat tanah", "Pendukung proses administrasi peralihan hak / pewarisan tanah"],
+      ahli_waris: ["Administrasi pembagian harta warisan keluarga", "Pengurusan balik nama sertifikat tanah atau rumah warisan", "Pengurusan pencairan rekening bank / aset pewaris", "Klaim asuransi / pengurusan dana pensiun pewaris"],
+      skck: ["Melamar pekerjaan di perusahaan swasta", "Melamar pekerjaan di instansi pemerintah / BUMN", "Persyaratan seleksi CPNS atau PPPK", "Persyaratan pendidikan / pencalonan jabatan tertentu"],
+      beda_nama: ["Klarifikasi perbedaan penulisan nama pada KTP dan Kartu Keluarga (KK)", "Klarifikasi perbedaan nama pada Ijazah dan KTP", "Klarifikasi perbedaan nama pada Akta Kelahiran dan KK", "Klarifikasi perbedaan nama pada dokumen tanah / sertifikat", "Klarifikasi perbedaan nama pada buku tabungan perbankan"],
+      keramaian: ["Permohonan Izin Keramaian Acara Resepsi Pernikahan", "Permohonan Izin Keramaian Acara Khitanan / Walimatul Khitan", "Permohonan Izin Keramaian Pengajian Umum / Shalawatan", "Permohonan Izin Keramaian Hiburan Rakyat / Pentas Seni", "Permohonan Izin Keramaian Turnamen / Lomba Kemasyarakatan"],
+      domisili: ["Persyaratan administrasi melamar pekerjaan", "Persyaratan pembukaan rekening / administrasi perbankan", "Persyaratan pendaftaran sekolah / perguruan tinggi", "Persyaratan pengurusan BPJS / layanan kesehatan", "Keterangan tempat tinggal sementara (kontrak / kos)"],
+      domisili_lembaga: ["Persyaratan pendaftaran / pengesahan badan hukum dan perizinan lembaga", "Persyaratan pengajuan bantuan hibah / bantuan sosial kelembagaan", "Persyaratan pembukaan rekening bank atas nama lembaga / organisasi", "Persyaratan akreditasi / administrasi pendidikan (TPQ / Madin / PAUD / Sekolah)", "Kelengkapan administrasi kemitraan dan operasional sekretariat lembaga"]
+    };
+
+    let currentTemplate = 'ktp';
+    let registerRecords = [];
+
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderTemplateSelectorButtons();
+        populateRegisterFilterOptions();
+        loadSavedLogo();
+        loadGDriveSettings();
+        loadRegisterRecords();
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('inpTglSurat').value = today;
+
+        switchTemplate('ktp');
+      } catch (err) {
+        console.error('Error saat inisialisasi:', err);
+      }
+    });
+
+    // ==================== FITUR SCAN / UPLOAD FOTO KTP OTOMATIS (CORS-SAFE POST) ====================
+    function handleScanKtpUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById('ocrStatusText');
+      const btnTextEl = document.getElementById('ocrBtnText');
+      const iconEl = document.getElementById('ocrSpinnerIcon');
+
+      const resetScanBtn = () => {
+        btnTextEl.innerText = 'Foto / Upload KTP';
+        iconEl.className = 'fa-solid fa-id-card';
+        event.target.value = '';
+      };
+
+      statusEl.innerText = 'Mengompres & membaca data KTP dengan AI...';
+      statusEl.className = 'text-[10px] text-amber-700 font-bold animate-pulse leading-tight';
+      btnTextEl.innerText = 'Memproses...';
+      iconEl.className = 'fa-solid fa-spinner fa-spin';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = async function() {
+          try {
+            const canvas = document.createElement('canvas');
+            const maxWidth = 1100;
+            const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            const base64Data = dataUrl.split(',')[1];
+
+            const webhookUrl = localStorage.getItem('simpel_blandongan_gdrive_url') || DEFAULT_GDRIVE_WEBHOOK_URL;
+            const response = await fetch(webhookUrl, {
+              method: 'POST',
+              redirect: 'follow',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'ocr_ktp',
+                imageBase64: base64Data,
+                mimeType: 'image/jpeg'
+              })
+            });
+
+            const resText = await response.text();
+            let resJson;
+            try {
+              resJson = JSON.parse(resText);
+            } catch (parseErr) {
+              throw new Error('Respons server bukan JSON valid. Pastikan akses Apps Script = Anyone.');
+            }
+
+            if (resJson.status === 'success' && resJson.data) {
+              isiFormDariHasilKtp(resJson.data);
+              statusEl.innerText = 'Biodata KTP berhasil diisi! Periksa kembali kesesuaiannya.';
+              statusEl.className = 'text-[10px] text-emerald-700 font-bold leading-tight';
+              showToast('Biodata pemohon berhasil diekstrak dari KTP!', 'success');
+            } else {
+              throw new Error(resJson.message || 'Gagal membaca data KTP');
+            }
+            resetScanBtn();
+          } catch (err) {
+            console.error('OCR KTP Error:', err);
+            statusEl.innerText = 'Gagal: ' + err.message;
+            statusEl.className = 'text-[10px] text-rose-600 font-bold leading-tight';
+            showToast('Gagal memproses foto KTP: ' + err.message, 'warning');
+            resetScanBtn();
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function isiFormDariHasilKtp(d) {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val) el.value = val;
+      };
+
+      setVal('inpNik', (d.nik || '').replace(/\D/g, '').slice(0, 16));
+      setVal('inpNama', (d.nama || '').toUpperCase());
+      setVal('inpTmpLahir', d.tempat_lahir);
+      setVal('inpTglLahir', d.tanggal_lahir);
+      setVal('inpPekerjaan', d.pekerjaan);
+      setVal('inpWargaNegara', d.kewarganegaraan || 'Indonesia');
+      setVal('inpAlamat', d.alamat);
+      setVal('inpRt', d.rt);
+      setVal('inpRw', d.rw);
+
+      if (d.jenis_kelamin) {
+        const jkVal = d.jenis_kelamin.toLowerCase().includes('perempuan') ? 'Perempuan' : 'Laki-laki';
+        setVal('inpJk', jkVal);
+      }
+
+      if (d.agama) {
+        const agamaList = ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Khonghucu'];
+        const matchAgama = agamaList.find(a => a.toLowerCase() === d.agama.toLowerCase().trim());
+        if (matchAgama) setVal('inpAgama', matchAgama);
+      }
+
+      if (d.status_perkawinan) {
+        const kawinList = ['Kawin', 'Belum Kawin', 'Cerai Hidup', 'Cerai Mati'];
+        const matchKawin = kawinList.find(k => k.toLowerCase() === d.status_perkawinan.toLowerCase().trim());
+        if (matchKawin) setVal('inpKawin', matchKawin);
+      }
+
+      updateLivePreview();
+    }
+
+    // RENDER 20 TOMBOL PILIHAN LAYANAN
+    function renderTemplateSelectorButtons() {
+      const grid = document.getElementById('templateButtonsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      Object.keys(SERVICES).forEach(key => {
+        const srv = SERVICES[key];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `btn-tpl-${key}`;
+        btn.onclick = () => switchTemplate(key);
+        btn.className = 'tpl-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 transition text-center gap-1.5';
+        btn.innerHTML = `
+          <i class="fa-solid ${srv.icon} text-sm text-emerald-700"></i>
+          <span class="text-[10px] font-extrabold tracking-tight leading-tight">${srv.short}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    // GANTI TEMPLATE LAYANAN
+    function switchTemplate(key) {
+      currentTemplate = key;
+      const srv = SERVICES[key] || SERVICES.ktp;
+
+      document.querySelectorAll('.tpl-btn').forEach(b => {
+        b.className = 'tpl-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 transition text-center gap-1.5';
+      });
+      const activeBtn = document.getElementById(`btn-tpl-${key}`);
+      if (activeBtn) {
+        activeBtn.className = 'tpl-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white shadow-md shadow-emerald-600/20 transition text-center gap-1.5';
+        const iconEl = activeBtn.querySelector('i');
+        if (iconEl) iconEl.classList.remove('text-emerald-700');
+      }
+
+      document.getElementById('formBadgeShort').innerText = srv.short;
+      document.getElementById('formServiceTitle').innerText = srv.name;
+      document.getElementById('docTitle').innerText = srv.title;
+
+      const nextNum = String(registerRecords.length + 1).padStart(3, '0');
+      const year = new Date().getFullYear();
+      document.getElementById('inpNoSurat').value = `${srv.klasifikasi} / ${nextNum} / ${srv.code} / ${year}`;
+
+      const selPreset = document.getElementById('selKeperluanPreset');
+      selPreset.innerHTML = '<option value="">-- Pilih Keperluan Standar --</option>';
+      const presets = PRESET_KEPERLUAN[key] || [];
+      presets.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = p;
+        selPreset.appendChild(opt);
+      });
+      const optOther = document.createElement('option');
+      optOther.value = '__MANUAL__';
+      optOther.textContent = '-- Lainnya (Ketik Manual di Bawah) --';
+      selPreset.appendChild(optOther);
+
+      if (presets.length > 0) {
+        selPreset.value = presets[0];
+        document.getElementById('inpKeperluanManual').value = presets[0];
+      } else {
+        document.getElementById('inpKeperluanManual').value = '';
+      }
+
+      renderDynamicFields(key);
+      updateLivePreview();
+    }
+
+    function applyPresetKeperluan() {
+      const val = document.getElementById('selKeperluanPreset').value;
+      const manualBox = document.getElementById('inpKeperluanManual');
+      if (val && val !== '__MANUAL__') {
+        manualBox.value = val;
+      } else if (val === '__MANUAL__') {
+        manualBox.value = '';
+        manualBox.focus();
+      }
+      if (currentTemplate === 'sktm') {
+        const lower = val.toLowerCase();
+        const chkPip = document.getElementById('chkSktmPip');
+        if (chkPip && (lower.includes('pip') || lower.includes('sekolah') || lower.includes('kuliah') || lower.includes('beasiswa'))) {
+          chkPip.checked = true;
+          togglePipFields();
+        }
+      }
+      updateLivePreview();
+    }
+
+    // RENDER INPUT DINAMIS KHUSUS LAYANAN TERTENTU
+    function renderDynamicFields(key) {
+      const area = document.getElementById('dynamicFieldsArea');
+      area.innerHTML = '';
+
+      if (key === 'kelahiran') {
+        area.innerHTML = `
+          <div class="p-3 bg-sky-50 rounded-xl border border-sky-200 space-y-2">
+            <div class="text-[11px] font-bold text-sky-900">Data Bayi / Anak yang Dilahirkan (Yang Dimohonkan):</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Nama Lengkap Bayi / Anak *</label>
+                <input type="text" id="exBayiNama" placeholder="Nama Lengkap Anak" class="w-full px-2.5 py-1.5 text-xs bg-white border border-sky-300 rounded-lg font-bold uppercase" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Jenis Kelamin Anak</label>
+                <select id="exBayiJk" class="w-full px-2.5 py-1.5 text-xs bg-white border border-sky-300 rounded-lg" onchange="updateLivePreview()">
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Hari, Tanggal & Jam Lahir</label>
+                <input type="text" id="exBayiWaktu" placeholder="Senin, 10 November 2026 Pukul 09.15 WIB" class="w-full px-2.5 py-1.5 text-xs bg-white border border-sky-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Tempat Lahir & Anak Ke-</label>
+                <input type="text" id="exBayiTempat" placeholder="RSUD Dr. R. Soedarsono / Anak ke-2" class="w-full px-2.5 py-1.5 text-xs bg-white border border-sky-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Nama Ayah Kandung</label>
+                <input type="text" id="exBayiAyah" placeholder="Nama Ayah" class="w-full px-2.5 py-1.5 text-xs bg-white border border-sky-300 rounded-lg uppercase" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Nama Ibu Kandung</label>
+                <input type="text" id="exBayiIbu" placeholder="Nama Ibu" class="w-full px-2.5 py-1.5 text-xs bg-white border border-sky-300 rounded-lg uppercase" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (key === 'kematian') {
+        area.innerHTML = `
+          <div class="p-3 bg-slate-100 rounded-xl border border-slate-300 space-y-2">
+            <div class="text-[11px] font-bold text-slate-900">Data Almarhum / Almarhumah (Yang Dimohonkan):</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Nama Lengkap Almarhum/ah *</label>
+                <input type="text" id="exAlmNama" placeholder="Nama Lengkap" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg font-bold uppercase" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">NIK Almarhum/ah</label>
+                <input type="text" id="exAlmNik" maxlength="16" placeholder="357503xxxxxxxxxx" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg font-mono" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Jenis Kelamin</label>
+                <select id="exAlmJk" class="w-full px-2 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" onchange="updateLivePreview()">
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Umur Saat Wafat</label>
+                <input type="text" id="exAlmUmur" placeholder="64 Tahun" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Hubungan Pelapor</label>
+                <input type="text" id="exAlmHub" placeholder="Anak Kandung / Istri" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Hari, Tanggal & Jam Meninggal</label>
+                <input type="text" id="exAlmWaktu" placeholder="Sabtu, 14 November 2026 Pukul 14.20 WIB" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Tempat & Penyebab Meninggal</label>
+                <input type="text" id="exAlmSebab" placeholder="RSUD Kota Pasuruan / Sakit" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (key === 'beda_nama') {
+        area.innerHTML = `
+          <div class="p-3 bg-purple-50 rounded-xl border border-purple-200 space-y-2">
+            <div class="text-[11px] font-bold text-purple-900">Perbandingan Data Identitas yang Berbeda:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Jenis Dokumen 1 (Acuan Utama)</label>
+                <input type="text" id="exBedaDok1" value="KTP-el & Kartu Keluarga (KK)" class="w-full px-2.5 py-1.5 text-xs bg-white border border-purple-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Tertulis di Dokumen 1 *</label>
+                <input type="text" id="exBedaVal1" placeholder="Nama / Tgl Lahir di KTP" class="w-full px-2.5 py-1.5 text-xs bg-white border border-purple-300 rounded-lg font-bold" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Jenis Dokumen 2 (Pembanding)</label>
+                <input type="text" id="exBedaDok2" placeholder="Ijazah / Buku Nikah / Sertifikat" class="w-full px-2.5 py-1.5 text-xs bg-white border border-purple-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Tertulis di Dokumen 2 *</label>
+                <input type="text" id="exBedaVal2" placeholder="Nama / Tgl Lahir di Dokumen 2" class="w-full px-2.5 py-1.5 text-xs bg-white border border-purple-300 rounded-lg font-bold" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (key === 'sporadik' || key === 'tidak_sengketa') {
+        area.innerHTML = `
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 space-y-2">
+            <div class="text-[11px] font-bold text-amber-900">Rincian Bidang Tanah & Saksi-Saksi (Batas Wilayah):</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">No. Persil / Petok D / SPPT PBB</label>
+                <input type="text" id="exTanahNo" placeholder="NOP: 35.75.030.xxx / Persil 42" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Luas Tanah (m&sup2;) & Lokasi</label>
+                <input type="text" id="exTanahLuas" placeholder="± 250 m² di Blok Blandongan" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Batas Utara & Timur</label>
+                <input type="text" id="exTanahBatas1" placeholder="Utara: Jalan / Timur: Tanah Bpk. Ahmad" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Batas Selatan & Barat</label>
+                <input type="text" id="exTanahBatas2" placeholder="Selatan: Saluran / Barat: Tanah Ibu Siti" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-amber-200">
+              <div>
+                <label class="block text-[10px] text-slate-700 font-bold mb-0.5">Nama Saksi I (Ketua RT / Batas)</label>
+                <input type="text" id="exSaksi1" placeholder="Nama Lengkap Saksi 1" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg uppercase" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-700 font-bold mb-0.5">Nama Saksi II (Ketua RW / Batas)</label>
+                <input type="text" id="exSaksi2" placeholder="Nama Lengkap Saksi 2" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg uppercase" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (key === 'ahli_waris') {
+        area.innerHTML = `
+          <div class="p-3 bg-teal-50 rounded-xl border border-teal-200 space-y-2">
+            <div class="text-[11px] font-bold text-teal-900">Data Pewaris (Almarhum/ah), Daftar Ahli Waris & Saksi:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Nama Pewaris (Almarhum/ah) *</label>
+                <input type="text" id="exWarisPewaris" placeholder="Alm. H. Abdullah" class="w-full px-2.5 py-1.5 text-xs bg-white border border-teal-300 rounded-lg font-bold uppercase" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Tanggal Wafat & No. Akta Kematian</label>
+                <input type="text" id="exWarisWafat" placeholder="12 Jan 2025 / Akta No. 3575-KM-..." class="w-full px-2.5 py-1.5 text-xs bg-white border border-teal-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-600 mb-0.5">Daftar Para Ahli Waris (Pisahkan dengan koma atau baris)</label>
+              <textarea id="exWarisDaftar" rows="2" placeholder="1. Hj. Aminah (Istri), 2. Budi Santoso (Anak Kandung), 3. Siti Rahma (Anak Kandung)" class="w-full px-2.5 py-1.5 text-xs bg-white border border-teal-300 rounded-lg" oninput="updateLivePreview()"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-teal-200">
+              <div>
+                <label class="block text-[10px] text-slate-700 font-bold mb-0.5">Nama Saksi I</label>
+                <input type="text" id="exSaksi1" placeholder="Nama Lengkap Saksi 1" class="w-full px-2.5 py-1.5 text-xs bg-white border border-teal-300 rounded-lg uppercase" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-700 font-bold mb-0.5">Nama Saksi II</label>
+                <input type="text" id="exSaksi2" placeholder="Nama Lengkap Saksi 2" class="w-full px-2.5 py-1.5 text-xs bg-white border border-teal-300 rounded-lg uppercase" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (key === 'sktm') {
+        area.innerHTML = `
+          <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 space-y-2.5">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="chkSktmPip" checked onchange="togglePipFields()" class="w-4 h-4 text-emerald-600 rounded">
+              <span class="text-xs font-bold text-emerald-950">SKTM untuk Sekolah / PIP / Beasiswa Anak</span>
+            </label>
+            <div id="pipChildFields" class="space-y-2 pt-2 border-t border-emerald-200/80">
+              <div class="text-[11px] font-bold text-emerald-800">Data Anak / Siswa yang Diusulkan:</div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Nama Lengkap Anak / Siswa *</label>
+                <input type="text" id="exAnakNama" placeholder="Nama Lengkap Anak" class="w-full px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg font-bold uppercase" oninput="updateLivePreview()">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] text-slate-600 mb-0.5">NISN / NIM / NIK Anak</label>
+                  <input type="text" id="exAnakNisn" placeholder="008xxxxxxx" class="w-full px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg font-mono" oninput="updateLivePreview()">
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-600 mb-0.5">Kelas / Semester</label>
+                  <input type="text" id="exAnakKelas" placeholder="Kelas VIII / Semester 2" class="w-full px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg" oninput="updateLivePreview()">
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] text-slate-600 mb-0.5">Tempat, Tanggal Lahir Anak</label>
+                  <input type="text" id="exAnakTtl" placeholder="Pasuruan, 12 Mei 2012" class="w-full px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg" oninput="updateLivePreview()">
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-600 mb-0.5">Nama Sekolah / Universitas</label>
+                  <input type="text" id="exAnakSekolah" placeholder="SMPN 4 Kota Pasuruan" class="w-full px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg" oninput="updateLivePreview()">
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (key === 'sku' || key === 'skdu') {
+        area.innerHTML = `
+          <div class="p-3 bg-blue-50 rounded-xl border border-blue-200 space-y-2">
+            <div class="text-[11px] font-bold text-blue-900">Rincian Kegiatan Usaha:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Nama / Jenis Usaha *</label>
+                <input type="text" id="exUsahaJenis" placeholder="Perdagangan Sembako / Warung Makan" class="w-full px-2.5 py-1.5 text-xs bg-white border border-blue-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Lama Usaha / Mulai Tahun</label>
+                <input type="text" id="exUsahaLama" placeholder="Sejak Tahun 2021" class="w-full px-2.5 py-1.5 text-xs bg-white border border-blue-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-600 mb-0.5">Alamat / Lokasi Tempat Usaha</label>
+              <input type="text" id="exUsahaAlamat" placeholder="Jl. Ir. H. Juanda RT 01 RW 02 Kel. Blandongan" class="w-full px-2.5 py-1.5 text-xs bg-white border border-blue-300 rounded-lg" oninput="updateLivePreview()">
+            </div>
+          </div>
+        `;
+      } else if (key === 'keramaian') {
+        area.innerHTML = `
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 space-y-2">
+            <div class="text-[11px] font-bold text-amber-900">Rincian Pelaksanaan Acara Keramaian:</div>
+            <div>
+              <label class="block text-[10px] text-slate-600 mb-0.5">Nama / Jenis Acara *</label>
+              <input type="text" id="exAcaraNama" placeholder="Resepsi Pernikahan / Pengajian Umum" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg" oninput="updateLivePreview()">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Hari & Tanggal Acara</label>
+                <input type="text" id="exAcaraTgl" placeholder="Minggu, 22 November 2026" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Waktu / Jam</label>
+                <input type="text" id="exAcaraJam" placeholder="08.00 WIB s/d 22.00 WIB" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Lokasi / Tempat Acara</label>
+                <input type="text" id="exAcaraTempat" placeholder="Rumah Pemohon RT 01 RW 02" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Jenis Hiburan</label>
+                <input type="text" id="exAcaraHiburan" placeholder="Sound System / Orkes / Hadrah" class="w-full px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (key === 'domisili') {
+        area.innerHTML = `
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <div class="text-[11px] font-bold text-slate-800">Keterangan Status Tempat Tinggal:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Status Tempat Tinggal</label>
+                <select id="exDomStatus" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" onchange="updateLivePreview()">
+                  <option value="Warga Tetap / Pemilik Rumah">Warga Tetap / Pemilik Rumah</option>
+                  <option value="Sewa / Rumah Kontrak">Sewa / Rumah Kontrak</option>
+                  <option value="Kos / Indekos">Kos / Indekos</option>
+                  <option value="Menumpang Keluarga">Menumpang Keluarga</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Lama Menetap</label>
+                <input type="text" id="exDomLama" placeholder="Sejak Tahun 2020 / 2 Tahun" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (key === 'domisili_lembaga') {
+        area.innerHTML = `
+          <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200 space-y-2">
+            <div class="text-[11px] font-bold text-indigo-900">Rincian Data Lembaga / Organisasi / Yayasan:</div>
+            <div>
+              <label class="block text-[10px] text-slate-600 mb-0.5">Nama Lembaga / Organisasi / Yayasan *</label>
+              <input type="text" id="exLembagaNama" placeholder="Yayasan Pendidikan Islam Al-Ikhlas / TPQ Nurul Huda" class="w-full px-2.5 py-1.5 text-xs bg-white border border-indigo-300 rounded-lg font-bold" oninput="updateLivePreview()">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Jenis / Bidang Lembaga</label>
+                <input type="text" id="exLembagaJenis" placeholder="Lembaga Pendidikan / Yayasan / Ormas / Pokmas" class="w-full px-2.5 py-1.5 text-xs bg-white border border-indigo-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Jabatan Pemohon di Lembaga</label>
+                <input type="text" id="exLembagaJabatan" placeholder="Ketua / Pimpinan / Kepala Lembaga" class="w-full px-2.5 py-1.5 text-xs bg-white border border-indigo-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Tahun Berdiri / No. Akta (Opsional)</label>
+                <input type="text" id="exLembagaTahun" placeholder="Tahun 2018 / AHU-00123..." class="w-full px-2.5 py-1.5 text-xs bg-white border border-indigo-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-600 mb-0.5">Alamat Sekretariat Lembaga</label>
+                <input type="text" id="exLembagaAlamat" placeholder="Jl. Ir. H. Juanda RT 01 RW 02 Kel. Blandongan" class="w-full px-2.5 py-1.5 text-xs bg-white border border-indigo-300 rounded-lg" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function togglePipFields() {
+      const checked = document.getElementById('chkSktmPip')?.checked;
+      const box = document.getElementById('pipChildFields');
+      if (box) box.style.display = checked ? 'block' : 'none';
+      updateLivePreview();
+    }
+
+    // UPDATE PRATINJAU KERTAS A4 SECARA REAL-TIME
+    function updateLivePreview() {
+      const noSurat = document.getElementById('inpNoSurat')?.value || '-';
+      const tglSuratRaw = document.getElementById('inpTglSurat')?.value || '';
+      const nik = document.getElementById('inpNik')?.value || '-';
+      const kk = document.getElementById('inpKk')?.value || '-';
+      const nama = document.getElementById('inpNama')?.value || '-';
+      const tmpLahir = document.getElementById('inpTmpLahir')?.value || 'Pasuruan';
+      const tglLahirRaw = document.getElementById('inpTglLahir')?.value || '';
+      const jk = document.getElementById('inpJk')?.value || 'Laki-laki';
+      const agama = document.getElementById('inpAgama')?.value || 'Islam';
+      const kawin = document.getElementById('inpKawin')?.value || 'Kawin';
+      const pekerjaan = document.getElementById('inpPekerjaan')?.value || '-';
+      const wn = document.getElementById('inpWargaNegara')?.value || 'Indonesia';
+      const alamat = document.getElementById('inpAlamat')?.value || '-';
+      const rt = document.getElementById('inpRt')?.value || '000';
+      const rw = document.getElementById('inpRw')?.value || '000';
+      const noPengantarRt = (document.getElementById('inpNoPengantarRt')?.value || '').trim();
+      const tglPengantarRtRaw = document.getElementById('inpTglPengantarRt')?.value || '';
+      const klausulPengantarRt = noPengantarRt
+        ? `Berdasarkan Surat Pengantar Ketua RT ${rt} / RW ${rw} Nomor: ${noPengantarRt}${tglPengantarRtRaw ? ' tanggal ' + formatIndoDate(tglPengantarRtRaw) : ''}, `
+        : '';
+      const awalanMenerangkan = klausulPengantarRt ? `${klausulPengantarRt}menerangkan` : 'Menerangkan';
+      const keperluan = document.getElementById('inpKeperluanManual')?.value || '-';
+      const pejabatVal = document.getElementById('selPejabat')?.value || 'lurah';
+
+      const setElText = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+      setElText('docNoSurat', noSurat);
+      setElText('docNama', nama);
+      setElText('docNik', nik);
+      setElText('docKk', kk);
+      setElText('docTtl', `${tmpLahir}, ${formatIndoDate(tglLahirRaw)}`);
+      setElText('docJk', jk);
+      setElText('docAgama', agama);
+      setElText('docKawin', kawin);
+      setElText('docPekerjaan', pekerjaan);
+      setElText('docWargaNegara', wn);
+      setElText('docAlamat', `${alamat} RT ${rt} / RW ${rw}, Kelurahan Blandongan, Kecamatan Bugul Kidul, Kota Pasuruan`);
+      setElText('docTglSurat', formatIndoDate(tglSuratRaw));
+
+      if (pejabatVal === 'sekkel') {
+        setElText('docJabatan', 'a.n. LURAH BLANDONGAN\nSekretaris Kelurahan');
+        setElText('docPejabatNama', 'MASDUKI, SE. MM');
+        setElText('docPejabatPangkat', 'Penata');
+        setElText('docPejabatNip', 'NIP. 19811208 200311 1 001');
+      } else {
+        setElText('docJabatan', 'LURAH BLANDONGAN');
+        setElText('docPejabatNama', 'H. SAIPUDIN JUHRI, SE');
+        setElText('docPejabatPangkat', 'Penata Tingkat I');
+        setElText('docPejabatNip', 'NIP. 19681231 200212 1 037');
+      }
+
+      const srvCurrent = SERVICES[currentTemplate] || SERVICES.ktp;
+      const jenisDokumenPenutup = srvCurrent.title.includes('PENGANTAR')
+        ? 'Surat Pengantar'
+        : (srvCurrent.title.includes('REKOMENDASI') ? 'Surat Rekomendasi' : 'Surat Keterangan');
+      setElText('docClosingText', `Demikian ${jenisDokumenPenutup} ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.`);
+
+      const applicantTable = document.getElementById('docApplicantTable');
+      const witnessSignArea = document.getElementById('docWitnessSignArea');
+      const bodyArea = document.getElementById('docBodyArea');
+      if (applicantTable) applicantTable.style.display = 'table';
+      if (witnessSignArea) witnessSignArea.innerHTML = '';
+      if (!bodyArea) return;
+
+      if (currentTemplate === 'kelahiran') {
+        if (applicantTable) applicantTable.style.display = 'none';
+        const bNama = document.getElementById('exBayiNama')?.value || '-';
+        const bJk = document.getElementById('exBayiJk')?.value || 'Laki-laki';
+        const bWaktu = document.getElementById('exBayiWaktu')?.value || '-';
+        const bTempat = document.getElementById('exBayiTempat')?.value || '-';
+        const bAyah = document.getElementById('exBayiAyah')?.value || '-';
+        const bIbu = document.getElementById('exBayiIbu')?.value || '-';
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${awalanMenerangkan} dengan sebenarnya bahwa telah lahir seorang anak di wilayah / warga Kelurahan Blandongan, Kecamatan Bugul Kidul, Kota Pasuruan dengan identitas sebagai berikut :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-top: 4px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">Nama Lengkap Anak</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold; text-transform: uppercase;">${bNama}</td></tr>
+            <tr><td style="padding: 2px 0;">Jenis Kelamin</td><td style="text-align: center;">:</td><td>${bJk}</td></tr>
+            <tr><td style="padding: 2px 0;">Hari, Tanggal & Jam</td><td style="text-align: center;">:</td><td>${bWaktu}</td></tr>
+            <tr><td style="padding: 2px 0;">Tempat Lahir / Anak Ke-</td><td style="text-align: center;">:</td><td>${bTempat}</td></tr>
+            <tr><td style="padding: 2px 0;">Nama Ayah Kandung</td><td style="text-align: center;">:</td><td style="text-transform: uppercase;">${bAyah}</td></tr>
+            <tr><td style="padding: 2px 0;">Nama Ibu Kandung</td><td style="text-align: center;">:</td><td style="text-transform: uppercase;">${bIbu}</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 6px;">
+            Surat Keterangan Kelahiran ini dibuat berdasarkan laporan dari pemohon / pelapor :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">Nama Pelapor</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold; text-transform: uppercase;">${nama}</td></tr>
+            <tr><td style="padding: 2px 0;">NIK Pelapor</td><td style="text-align: center;">:</td><td>${nik}</td></tr>
+            <tr><td style="padding: 2px 0;">Alamat Pelapor</td><td style="text-align: center;">:</td><td>${alamat} RT ${rt} / RW ${rw}, Kelurahan Blandongan</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify;">
+            Surat keterangan ini diberikan kepada pelapor untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      } else if (currentTemplate === 'kematian') {
+        if (applicantTable) applicantTable.style.display = 'none';
+        const aNama = document.getElementById('exAlmNama')?.value || '-';
+        const aNik = document.getElementById('exAlmNik')?.value || '-';
+        const aJk = document.getElementById('exAlmJk')?.value || 'Laki-laki';
+        const aUmur = document.getElementById('exAlmUmur')?.value || '-';
+        const aHub = document.getElementById('exAlmHub')?.value || 'Keluarga';
+        const aWaktu = document.getElementById('exAlmWaktu')?.value || '-';
+        const aSebab = document.getElementById('exAlmSebab')?.value || '-';
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${awalanMenerangkan} dengan sebenarnya bahwa telah meninggal dunia seorang penduduk Kelurahan Blandongan, Kecamatan Bugul Kidul, Kota Pasuruan dengan identitas sebagai berikut :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-top: 4px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">Nama Almarhum/ah</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold; text-transform: uppercase;">${aNama}</td></tr>
+            <tr><td style="padding: 2px 0;">NIK Almarhum/ah</td><td style="text-align: center;">:</td><td>${aNik}</td></tr>
+            <tr><td style="padding: 2px 0;">Jenis Kelamin / Umur</td><td style="text-align: center;">:</td><td>${aJk} / ${aUmur}</td></tr>
+            <tr><td style="padding: 2px 0;">Hari, Tanggal & Jam</td><td style="text-align: center;">:</td><td>${aWaktu}</td></tr>
+            <tr><td style="padding: 2px 0;">Tempat & Penyebab</td><td style="text-align: center;">:</td><td>${aSebab}</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 6px;">
+            Surat Keterangan Kematian ini dibuat berdasarkan laporan dari pemohon / ahli waris :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">Nama Pelapor</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold; text-transform: uppercase;">${nama}</td></tr>
+            <tr><td style="padding: 2px 0;">NIK Pelapor</td><td style="text-align: center;">:</td><td>${nik}</td></tr>
+            <tr><td style="padding: 2px 0;">Hubungan Keluarga</td><td style="text-align: center;">:</td><td>${aHub}</td></tr>
+            <tr><td style="padding: 2px 0;">Alamat Pelapor</td><td style="text-align: center;">:</td><td>${alamat} RT ${rt} / RW ${rw}, Kelurahan Blandongan</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify;">
+            Surat keterangan ini diberikan kepada pelapor untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      } else if (currentTemplate === 'beda_nama') {
+        const d1 = document.getElementById('exBedaDok1')?.value || 'KTP-el / KK';
+        const v1 = document.getElementById('exBedaVal1')?.value || nama;
+        const d2 = document.getElementById('exBedaDok2')?.value || 'Dokumen Pendukung';
+        const v2 = document.getElementById('exBedaVal2')?.value || '-';
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${awalanMenerangkan} dengan sebenarnya bahwa penduduk Kelurahan Blandongan tersebut di atas terdapat perbedaan penulisan elemen data identitas pada dokumen administrasi yang dimilikinya, yaitu :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-top: 4px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 195px; padding: 2px 0;">Pada ${d1}</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold;">${v1}</td></tr>
+            <tr><td style="padding: 2px 0;">Pada ${d2}</td><td style="text-align: center;">:</td><td style="font-weight: bold;">${v2}</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify;">
+            Berdasarkan penelitian berkas dan keterangan yang bersangkutan, kedua data identitas yang tertulis berbeda tersebut adalah benar-benar <strong>satu orang yang sama</strong>. Surat keterangan ini diberikan untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      } else if (currentTemplate === 'sporadik' || currentTemplate === 'tidak_sengketa') {
+        const tNo = document.getElementById('exTanahNo')?.value || '-';
+        const tLuas = document.getElementById('exTanahLuas')?.value || '-';
+        const tB1 = document.getElementById('exTanahBatas1')?.value || '-';
+        const tB2 = document.getElementById('exTanahBatas2')?.value || '-';
+        const s1 = document.getElementById('exSaksi1')?.value || '........................................';
+        const s2 = document.getElementById('exSaksi2')?.value || '........................................';
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${klausulPengantarRt ? klausulPengantarRt + 'serta pernyataan' : 'Berdasarkan pernyataan'} pemohon dan kesaksian para saksi yang berbatasan langsung di wilayah Kelurahan Blandongan, menerangkan bahwa pemohon menguasai / memiliki sebidang tanah yang tidak dalam keadaan sengketa dengan rincian sebagai berikut :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-top: 4px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">No. Persil / SPPT PBB</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold;">${tNo}</td></tr>
+            <tr><td style="padding: 2px 0;">Luas & Letak Tanah</td><td style="text-align: center;">:</td><td>${tLuas}</td></tr>
+            <tr><td style="padding: 2px 0;">Batas Utara & Timur</td><td style="text-align: center;">:</td><td>${tB1}</td></tr>
+            <tr><td style="padding: 2px 0;">Batas Selatan & Barat</td><td style="text-align: center;">:</td><td>${tB2}</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify;">
+            Surat keterangan ini dibuat untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+
+        if (witnessSignArea) {
+          witnessSignArea.innerHTML = `
+            <table style="width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 11.5pt; line-height: 1.35;">
+              <tr>
+                <td style="width: 33%; text-align: center; vertical-align: top;">
+                  <div>Saksi I,</div>
+                  <div style="height: 52px;"></div>
+                  <div style="font-weight: bold; text-decoration: underline;">${s1}</div>
+                </td>
+                <td style="width: 33%; text-align: center; vertical-align: top;">
+                  <div>Saksi II,</div>
+                  <div style="height: 52px;"></div>
+                  <div style="font-weight: bold; text-decoration: underline;">${s2}</div>
+                </td>
+                <td style="width: 34%; text-align: center; vertical-align: top;">
+                  <div>Pemohon / Pemilik Tanah,</div>
+                  <div style="height: 52px;"></div>
+                  <div style="font-weight: bold; text-decoration: underline; text-transform: uppercase;">${nama}</div>
+                </td>
+              </tr>
+            </table>
+          `;
+        }
+      } else if (currentTemplate === 'ahli_waris') {
+        const wPewaris = document.getElementById('exWarisPewaris')?.value || '-';
+        const wWafat = document.getElementById('exWarisWafat')?.value || '-';
+        const wDaftar = document.getElementById('exWarisDaftar')?.value || '-';
+        const s1 = document.getElementById('exSaksi1')?.value || '........................................';
+        const s2 = document.getElementById('exSaksi2')?.value || '........................................';
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${klausulPengantarRt ? klausulPengantarRt + 'serta surat' : 'Berdasarkan surat'} pernyataan para ahli waris serta dikuatkan oleh dua orang saksi, menerangkan bahwa <strong>${wPewaris}</strong> (wafat pada ${wWafat}) semasa hidupnya bertempat tinggal terakhir di Kelurahan Blandongan, Kecamatan Bugul Kidul, Kota Pasuruan, dan meninggalkan ahli waris yang sah sebagai berikut :
+          </p>
+          <div style="margin-left: 24px; margin-bottom: 10px; padding: 6px 10px; border-left: 2px solid #000; font-weight: bold;">
+            ${wDaftar}
+          </div>
+          <p style="text-indent: 32px; text-align: justify;">
+            Surat Keterangan Ahli Waris ini dibuat dengan sebenarnya untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+
+        if (witnessSignArea) {
+          witnessSignArea.innerHTML = `
+            <table style="width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 11.5pt; line-height: 1.35;">
+              <tr>
+                <td style="width: 33%; text-align: center; vertical-align: top;">
+                  <div>Saksi I,</div>
+                  <div style="height: 52px;"></div>
+                  <div style="font-weight: bold; text-decoration: underline;">${s1}</div>
+                </td>
+                <td style="width: 33%; text-align: center; vertical-align: top;">
+                  <div>Saksi II,</div>
+                  <div style="height: 52px;"></div>
+                  <div style="font-weight: bold; text-decoration: underline;">${s2}</div>
+                </td>
+                <td style="width: 34%; text-align: center; vertical-align: top;">
+                  <div>Kuasa / Perwakilan Ahli Waris,</div>
+                  <div style="height: 52px;"></div>
+                  <div style="font-weight: bold; text-decoration: underline; text-transform: uppercase;">${nama}</div>
+                </td>
+              </tr>
+            </table>
+          `;
+        }
+      } else if (currentTemplate === 'sktm' && document.getElementById('chkSktmPip')?.checked) {
+        const aNama = document.getElementById('exAnakNama')?.value || '-';
+        const aNisn = document.getElementById('exAnakNisn')?.value || '-';
+        const aKelas = document.getElementById('exAnakKelas')?.value || '-';
+        const aTtl = document.getElementById('exAnakTtl')?.value || '-';
+        const aSekolah = document.getElementById('exAnakSekolah')?.value || '-';
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${awalanMenerangkan} dengan sebenarnya bahwa orang tersebut di atas adalah benar-benar penduduk Kelurahan Blandongan dan merupakan <strong>Orang Tua / Wali</strong> dari anak / siswa / mahasiswa :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-top: 4px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">Nama Lengkap Anak</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold; text-transform: uppercase;">${aNama}</td></tr>
+            <tr><td style="padding: 2px 0;">NISN / NIM / NIK</td><td style="text-align: center;">:</td><td>${aNisn}</td></tr>
+            <tr><td style="padding: 2px 0;">Tempat, Tanggal Lahir</td><td style="text-align: center;">:</td><td>${aTtl}</td></tr>
+            <tr><td style="padding: 2px 0;">Kelas / Semester</td><td style="text-align: center;">:</td><td>${aKelas}</td></tr>
+            <tr><td style="padding: 2px 0;">Asal Sekolah / Kampus</td><td style="text-align: center;">:</td><td>${aSekolah}</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify;">
+            Berdasarkan data dan keterangan yang ada pada kami, keluarga tersebut tergolong keluarga kurang mampu / pra-sejahtera. Surat keterangan ini diberikan untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      } else if (currentTemplate === 'sktm') {
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify;">
+            ${klausulPengantarRt ? klausulPengantarRt + 'serta pengamatan' : 'Berdasarkan data dan pengamatan'} di lapangan, orang tersebut di atas adalah benar-benar penduduk Kelurahan Blandongan yang tergolong keluarga kurang mampu / pra-sejahtera. Surat Keterangan Tidak Mampu ini dibuat untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      } else if (currentTemplate === 'sku' || currentTemplate === 'skdu') {
+        const uJenis = document.getElementById('exUsahaJenis')?.value || '-';
+        const uLama = document.getElementById('exUsahaLama')?.value || '-';
+        const uAlamat = document.getElementById('exUsahaAlamat')?.value || `${alamat} RT ${rt}/RW ${rw}, Kel. Blandongan`;
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${awalanMenerangkan} dengan sebenarnya bahwa orang tersebut di atas adalah benar-benar memiliki / menjalankan kegiatan usaha yang berdomisili di wilayah Kelurahan Blandongan dengan rincian sebagai berikut :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-top: 4px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">Nama / Jenis Usaha</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold;">${uJenis}</td></tr>
+            <tr><td style="padding: 2px 0;">Lama Berjalan</td><td style="text-align: center;">:</td><td>${uLama}</td></tr>
+            <tr><td style="padding: 2px 0;">Lokasi Tempat Usaha</td><td style="text-align: center;">:</td><td>${uAlamat}</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify;">
+            Surat keterangan ini dibuat dengan sebenarnya untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      } else if (currentTemplate === 'keramaian') {
+        const acNama = document.getElementById('exAcaraNama')?.value || '-';
+        const acTgl = document.getElementById('exAcaraTgl')?.value || '-';
+        const acJam = document.getElementById('exAcaraJam')?.value || '-';
+        const acTempat = document.getElementById('exAcaraTempat')?.value || '-';
+        const acHiburan = document.getElementById('exAcaraHiburan')?.value || '-';
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${klausulPengantarRt ? klausulPengantarRt + 'menerangkan' : 'Menerangkan'} bahwa pemohon tersebut di atas bermaksud menyelenggarakan kegiatan kemasyarakatan / keramaian di wilayah Kelurahan Blandongan dengan rincian sebagai berikut :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-top: 4px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">Nama / Jenis Acara</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold;">${acNama}</td></tr>
+            <tr><td style="padding: 2px 0;">Hari & Tanggal</td><td style="text-align: center;">:</td><td>${acTgl}</td></tr>
+            <tr><td style="padding: 2px 0;">Waktu / Jam</td><td style="text-align: center;">:</td><td>${acJam}</td></tr>
+            <tr><td style="padding: 2px 0;">Tempat / Lokasi</td><td style="text-align: center;">:</td><td>${acTempat}</td></tr>
+            <tr><td style="padding: 2px 0;">Jenis Hiburan</td><td style="text-align: center;">:</td><td>${acHiburan}</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify;">
+            Pada prinsipnya kami tidak keberatan sepanjang pemohon menjaga ketertiban umum, keamanan lingkungan, serta mematuhi ketentuan peraturan perundang-undangan. Surat pengantar ini diberikan untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      } else if (currentTemplate === 'domisili') {
+        const domStatus = document.getElementById('exDomStatus')?.value || 'Warga Tetap';
+        const domLama = document.getElementById('exDomLama')?.value || '-';
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${awalanMenerangkan} dengan sebenarnya bahwa orang tersebut di atas adalah benar-benar penduduk / warga yang berdomisili dan bertempat tinggal di wilayah Kelurahan Blandongan, Kecamatan Bugul Kidul, Kota Pasuruan dengan rincian sebagai berikut :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-top: 4px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">Status Tempat Tinggal</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold;">${domStatus}</td></tr>
+            <tr><td style="padding: 2px 0;">Lama Menetap</td><td style="text-align: center;">:</td><td>${domLama}</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify;">
+            Surat Keterangan Domisili ini diberikan kepada yang bersangkutan untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      } else if (currentTemplate === 'domisili_lembaga') {
+        const lNama = document.getElementById('exLembagaNama')?.value || '-';
+        const lJenis = document.getElementById('exLembagaJenis')?.value || '-';
+        const lJabatan = document.getElementById('exLembagaJabatan')?.value || 'Ketua / Pimpinan';
+        const lTahun = document.getElementById('exLembagaTahun')?.value || '-';
+        const lAlamat = document.getElementById('exLembagaAlamat')?.value || `${alamat} RT ${rt}/RW ${rw}, Kelurahan Blandongan`;
+
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${awalanMenerangkan} dengan sebenarnya bahwa pemohon tersebut di atas adalah selaku <strong>${lJabatan}</strong> dari suatu lembaga / organisasi yang benar-benar berdomisili dan berkedudukan di wilayah Kelurahan Blandongan, Kecamatan Bugul Kidul, Kota Pasuruan dengan rincian sebagai berikut :
+          </p>
+          <table style="width: 100%; border-collapse: collapse; margin-left: 18px; margin-top: 4px; margin-bottom: 10px; font-size: 12pt; line-height: 1.45;">
+            <tr><td style="width: 175px; padding: 2px 0;">Nama Lembaga</td><td style="width: 16px; text-align: center;">:</td><td style="font-weight: bold;">${lNama}</td></tr>
+            <tr><td style="padding: 2px 0;">Bidang / Jenis Lembaga</td><td style="text-align: center;">:</td><td>${lJenis}</td></tr>
+            <tr><td style="padding: 2px 0;">Tahun Berdiri / Akta</td><td style="text-align: center;">:</td><td>${lTahun}</td></tr>
+            <tr><td style="padding: 2px 0;">Alamat Sekretariat</td><td style="text-align: center;">:</td><td>${lAlamat}</td></tr>
+          </table>
+          <p style="text-indent: 32px; text-align: justify;">
+            Surat Keterangan Domisili Lembaga ini diterbitkan untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      } else {
+        const srvObj = SERVICES[currentTemplate] || SERVICES.ktp;
+        const labelNaskah = srvObj.title.includes('PENGANTAR') ? 'Surat Pengantar' : (srvObj.title.includes('REKOMENDASI') ? 'Surat Rekomendasi' : 'Surat Keterangan');
+        bodyArea.innerHTML = `
+          <p style="text-indent: 32px; text-align: justify; margin-bottom: 8px;">
+            ${klausulPengantarRt ? klausulPengantarRt + 'menerangkan' : 'Menerangkan'} dengan sebenarnya bahwa orang tersebut di atas adalah benar-benar penduduk / warga yang berdomisili di Kelurahan Blandongan, Kecamatan Bugul Kidul, Kota Pasuruan, dan berkelakuan baik di masyarakat.
+          </p>
+          <p style="text-indent: 32px; text-align: justify;">
+            ${labelNaskah} ini diberikan kepada yang bersangkutan untuk keperluan : <strong>${keperluan}</strong>.
+          </p>
+        `;
+      }
+    }
+
+    function resetFormFields() {
+      ['inpNik', 'inpKk', 'inpNama', 'inpTglLahir', 'inpPekerjaan', 'inpAlamat', 'inpRt', 'inpRw', 'inpNoPengantarRt', 'inpTglPengantarRt'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const statusEl = document.getElementById('ocrStatusText');
+      if (statusEl) {
+        statusEl.innerText = 'Jepret kamera HP atau pilih foto KTP';
+        statusEl.className = 'text-[10px] text-emerald-700 font-medium leading-tight';
+      }
+      renderDynamicFields(currentTemplate);
+      updateLivePreview();
+      showToast('Formulir telah dibersihkan', 'info');
+    }
+
+    // SIMPAN 18 KOLOM BIODATA LENGKAP KE BUKU REGISTER LOKAL & GOOGLE SHEETS
+    async function saveToRegister() {
+      const nama = document.getElementById('inpNama').value.trim();
+      if (!nama) {
+        showToast('Mohon isi Nama Lengkap Pemohon terlebih dahulu!', 'warning');
+        document.getElementById('inpNama').focus();
+        return;
+      }
+
+      const srv = SERVICES[currentTemplate] || SERVICES.ktp;
+      const record = {
+        id: 'REG-' + Date.now(),
+        noSurat: document.getElementById('inpNoSurat').value.trim(),
+        tgl: document.getElementById('inpTglSurat').value,
+        typeKey: currentTemplate,
+        typeName: srv.name,
+        nik: document.getElementById('inpNik').value.trim() || '-',
+        kk: document.getElementById('inpKk').value.trim() || '-',
+        nama: nama.toUpperCase(),
+        tempatLahir: document.getElementById('inpTmpLahir').value.trim() || '-',
+        tglLahir: document.getElementById('inpTglLahir').value || '-',
+        jk: document.getElementById('inpJk').value || '-',
+        agama: document.getElementById('inpAgama').value || '-',
+        kawin: document.getElementById('inpKawin').value || '-',
+        pekerjaan: document.getElementById('inpPekerjaan').value.trim() || '-',
+        alamat: document.getElementById('inpAlamat').value.trim() || '-',
+        wilayah: `RT ${document.getElementById('inpRt').value || '000'} / RW ${document.getElementById('inpRw').value || '000'}`,
+        keperluan: document.getElementById('inpKeperluanManual').value.trim() || '-',
+        pejabat: document.getElementById('selPejabat').value === 'sekkel' ? 'MASDUKI, SE. MM' : 'H. Saipudin Juhri, SE'
+      };
+
+      registerRecords.unshift(record);
+      localStorage.setItem('simpel_blandongan_register', JSON.stringify(registerRecords));
+      updateRegisterBadge();
+      renderRegisterTable();
+
+      showToast('18 Kolom Biodata & Surat tersimpan di Register!', 'success');
+
+      // Kirim ke Google Sheets via Webhook POST
+      sendRecordToGoogleDrive(record);
+
+      // Update nomor urut berikutnya
+      const nextNum = String(registerRecords.length + 1).padStart(3, '0');
+      const year = new Date().getFullYear();
+      document.getElementById('inpNoSurat').value = `${srv.klasifikasi} / ${nextNum} / ${srv.code} / ${year}`;
+      updateLivePreview();
+    }
+
+    function loadRegisterRecords() {
+      try {
+        const saved = localStorage.getItem('simpel_blandongan_register');
+        registerRecords = saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        registerRecords = [];
+      }
+      updateRegisterBadge();
+      renderRegisterTable();
+    }
+
+    function updateRegisterBadge() {
+      document.getElementById('badgeRegisterCount').innerText = registerRecords.length;
+      document.getElementById('regTotalText').innerText = registerRecords.length;
+    }
+
+    function populateRegisterFilterOptions() {
+      const sel = document.getElementById('regFilterType');
+      if (!sel) return;
+      Object.keys(SERVICES).forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = SERVICES[k].name;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderRegisterTable() {
+      const tbody = document.getElementById('registerTableBody');
+      if (!tbody) return;
+      const q = (document.getElementById('regSearch')?.value || '').toLowerCase();
+      const filterType = document.getElementById('regFilterType')?.value || 'ALL';
+
+      const filtered = registerRecords.filter(r => {
+        if (filterType !== 'ALL' && r.typeKey !== filterType) return false;
+        if (
+          q &&
+          !r.nama.toLowerCase().includes(q) &&
+          !r.nik.toLowerCase().includes(q) &&
+          !(r.kk || '').toLowerCase().includes(q) &&
+          !r.noSurat.toLowerCase().includes(q)
+        ) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada data surat tercatat di Buku Register.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, idx) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+          <td class="py-3 px-4 font-mono font-bold text-slate-800">${r.noSurat}</td>
+          <td class="py-3 px-4 text-slate-600">${formatIndoDate(r.tgl)}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold text-[11px]">${r.typeName}</span></td>
+          <td class="py-3 px-4">
+            <div class="font-bold text-slate-900">${r.nama}</div>
+            <div class="text-[11px] font-mono text-slate-500">NIK: ${r.nik} &bull; KK: ${r.kk || '-'}</div>
+            <div class="text-[10px] text-slate-500">${r.tempatLahir || '-'}, ${r.tglLahir ? formatIndoDate(r.tglLahir) : '-'} &bull; ${r.jk || '-'} &bull; ${r.pekerjaan || '-'}</div>
+          </td>
+          <td class="py-3 px-4 text-slate-600">
+            <div>${r.alamat || '-'}</div>
+            <div class="text-[11px] font-semibold text-slate-500">${r.wilayah}</div>
+          </td>
+          <td class="py-3 px-4 text-slate-700 max-w-xs truncate">${r.keperluan}</td>
+          <td class="py-3 px-4 text-center">
+            <button type="button" onclick="deleteRegisterRecord('${r.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg" title="Hapus Arsip">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteRegisterRecord(id) {
+      registerRecords = registerRecords.filter(r => r.id !== id);
+      localStorage.setItem('simpel_blandongan_register', JSON.stringify(registerRecords));
+      updateRegisterBadge();
+      renderRegisterTable();
+      showToast('Data register dihapus', 'info');
+    }
+
+    // EXPORT WORD (.DOC) & EXCEL (.CSV LENGKAP)
+    function exportToWordDoc() {
+      const content = document.getElementById('printablePaper').innerHTML;
+      const nama = (document.getElementById('inpNama').value || 'Warga').replace(/\s+/g, '_');
+      const srv = SERVICES[currentTemplate] || SERVICES.ktp;
+
+      const htmlDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${srv.title}</title>
+        <style>
+          body { font-family: 'Times New Roman', serif; font-size: 12pt; }
+          .kop-divider { border-top: 3px solid #000; border-bottom: 1px solid #000; height: 4px; margin: 6px 0 14px 0; }
+        </style>
+        </head>
+        <body>${content}</body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${srv.short}_${nama}.doc`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('File Microsoft Word (.doc) berhasil diunduh', 'success');
+    }
+
+    function exportRegisterCSV() {
+      if (registerRecords.length === 0) {
+        showToast('Belum ada data register untuk diekspor', 'warning');
+        return;
+      }
+      const headers = [
+        'No', 'Nomor Surat', 'Tanggal Surat', 'Jenis Layanan', 'NIK Pemohon',
+        'Nomor KK', 'Nama Pemohon', 'Tempat Lahir', 'Tanggal Lahir',
+        'Jenis Kelamin', 'Agama', 'Status Kawin', 'Pekerjaan',
+        'Alamat Lengkap', 'Wilayah (RT/RW)', 'Keperluan', 'Penandatangan'
+      ];
+      const rows = registerRecords.map((r, i) => [
+        i + 1,
+        `"${r.noSurat}"`,
+        `"${r.tgl}"`,
+        `"${r.typeName}"`,
+        `"'${r.nik}"`,
+        `"'${r.kk || '-'}"`,
+        `"${r.nama}"`,
+        `"${r.tempatLahir || '-'}"`,
+        `"${r.tglLahir || '-'}"`,
+        `"${r.jk || '-'}"`,
+        `"${r.agama || '-'}"`,
+        `"${r.kawin || '-'}"`,
+        `"${r.pekerjaan || '-'}"`,
+        `"${(r.alamat || '-').replace(/"/g, '""')}"`,
+        `"${r.wilayah}"`,
+        `"${r.keperluan.replace(/"/g, '""')}"`,
+        `"${r.pejabat}"`
+      ]);
+      const csvContent = 'data:text/csv;charset=utf-8,\ufeff' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', `Buku_Register_Lengkap_Blandongan_${new Date().toISOString().split('T')[0]}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // NAVIGASI TAB UTAMA
+    function switchMainTab(tab) {
+      const pSec = document.getElementById('tab-pelayanan');
+      const rSec = document.getElementById('tab-register');
+      const pNav = document.getElementById('nav-pelayanan');
+      const rNav = document.getElementById('nav-register');
+
+      if (tab === 'pelayanan') {
+        pSec.classList.remove('hidden');
+        rSec.classList.add('hidden');
+        pNav.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-900 shadow-sm flex items-center gap-2 transition';
+        rNav.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:bg-emerald-800 flex items-center gap-2 transition';
+      } else {
+        pSec.classList.add('hidden');
+        rSec.classList.remove('hidden');
+        rNav.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-900 shadow-sm flex items-center gap-2 transition';
+        pNav.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:bg-emerald-800 flex items-center gap-2 transition';
+        renderRegisterTable();
+      }
+    }
+
+    // UPLOAD & RESET LOGO KOP SURAT
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        localStorage.setItem('simpel_blandongan_custom_logo', dataUrl);
+        applyCustomLogo(dataUrl);
+        showToast('Logo kop surat berhasil diganti!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadSavedLogo() {
+      const saved = localStorage.getItem('simpel_blandongan_custom_logo');
+      if (saved) applyCustomLogo(saved);
+    }
+
+    function applyCustomLogo(dataUrl) {
+      const svgBox = document.getElementById('defaultPasuruanLogoSvg');
+      const imgBox = document.getElementById('kopLogoImg');
+      const btnReset = document.getElementById('btnResetLogo');
+      if (svgBox) svgBox.style.display = 'none';
+      if (imgBox) {
+        imgBox.src = dataUrl;
+        imgBox.style.display = 'block';
+      }
+      if (btnReset) btnReset.classList.remove('hidden');
+    }
+
+    function resetCustomLogo() {
+      localStorage.removeItem('simpel_blandongan_custom_logo');
+      const svgBox = document.getElementById('defaultPasuruanLogoSvg');
+      const imgBox = document.getElementById('kopLogoImg');
+      const btnReset = document.getElementById('btnResetLogo');
+      if (svgBox) svgBox.style.display = 'block';
+      if (imgBox) {
+        imgBox.src = '';
+        imgBox.style.display = 'none';
+      }
+      if (btnReset) btnReset.classList.add('hidden');
+      showToast('Logo dikembalikan ke Lambang Resmi Kota Pasuruan', 'info');
+    }
+
+    // PENGATURAN & SINKRONISASI GOOGLE APPS SCRIPT API (UNTUK GITHUB PAGES)
+    function openGDriveModal() {
+      document.getElementById('inpGDriveUrl').value = localStorage.getItem('simpel_blandongan_gdrive_url') || DEFAULT_GDRIVE_WEBHOOK_URL;
+      const savedLock = localStorage.getItem('simpel_blandongan_gdrive_locked');
+      document.getElementById('chkLockGDrive').checked = savedLock !== null ? (savedLock === 'true') : true;
+      document.getElementById('gdriveModal').classList.remove('hidden');
+    }
+
+    function closeGDriveModal() {
+      document.getElementById('gdriveModal').classList.add('hidden');
+    }
+
+    function saveGDriveSettings() {
+      const url = document.getElementById('inpGDriveUrl').value.trim() || DEFAULT_GDRIVE_WEBHOOK_URL;
+      const locked = document.getElementById('chkLockGDrive').checked;
+      localStorage.setItem('simpel_blandongan_gdrive_url', url);
+      localStorage.setItem('simpel_blandongan_gdrive_locked', locked ? 'true' : 'false');
+      loadGDriveSettings();
+      closeGDriveModal();
+      showToast('Endpoint API Apps Script berhasil disimpan!', 'success');
+    }
+
+    function loadGDriveSettings() {
+      if (!localStorage.getItem('simpel_blandongan_gdrive_url')) {
+        localStorage.setItem('simpel_blandongan_gdrive_url', DEFAULT_GDRIVE_WEBHOOK_URL);
+        localStorage.setItem('simpel_blandongan_gdrive_locked', 'true');
+      }
+      const dot = document.getElementById('gdriveDot');
+      const text = document.getElementById('gdriveBadgeText');
+      if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      if (text) text.innerText = 'API Cloud: Terhubung';
+    }
+
+    async function testGDriveConnection() {
+      const url = document.getElementById('inpGDriveUrl').value.trim() || DEFAULT_GDRIVE_WEBHOOK_URL;
+      if (!url) {
+        showToast('Masukkan URL Google Apps Script terlebih dahulu', 'warning');
+        return;
+      }
+      showToast('Menguji koneksi ke server Google Apps Script...', 'info');
+      try {
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (res.ok) {
+          localStorage.setItem('simpel_blandongan_gdrive_url', url);
+          loadGDriveSettings();
+          showToast('Koneksi ke Google Apps Script berhasil!', 'success');
+        } else {
+          showToast('Server merespons dengan status: ' + res.status, 'warning');
+        }
+      } catch (e) {
+        showToast('Gagal menjangkau URL. Pastikan akses Apps Script = Anyone.', 'warning');
+      }
+    }
+
+    async function sendRecordToGoogleDrive(record) {
+      const url = localStorage.getItem('simpel_blandongan_gdrive_url') || DEFAULT_GDRIVE_WEBHOOK_URL;
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync_single', record })
+        });
+      } catch (e) {
+        console.warn('Sync GDrive background error:', e);
+      }
+    }
+
+    async function syncAllToGoogleDrive() {
+      const url = localStorage.getItem('simpel_blandongan_gdrive_url') || DEFAULT_GDRIVE_WEBHOOK_URL;
+      if (!url) {
+        openGDriveModal();
+        showToast('Silakan tempel URL Google Apps Script terlebih dahulu', 'warning');
+        return;
+      }
+      if (registerRecords.length === 0) {
+        showToast('Belum ada data register untuk disinkronkan', 'warning');
+        return;
+      }
+      showToast(`Mengirim ${registerRecords.length} data (18 kolom) ke Google Sheets...`, 'info');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync_bulk', records: registerRecords })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          showToast('Sinkronisasi massal ke Google Sheets berhasil!', 'success');
+        } else {
+          showToast('Info server: ' + (json.message || 'Selesai'), 'info');
+        }
+      } catch (e) {
+        showToast('Gagal mengirim data ke Google Sheets', 'warning');
+      }
+    }
+
+    // HELPER FORMAT TANGGAL INDONESIA & TOAST
+    function formatIndoDate(dateStr) {
+      if (!dateStr) return '-';
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      return `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      const el = document.createElement('div');
+      const styleMap = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        warning: 'bg-rose-700 text-white border-rose-600',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-bold flex items-center gap-2 transition-all ${styleMap[type] || styleMap.info}`;
+      el.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+  </script>
+</body>
+</html>
