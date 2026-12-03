@@ -1455,8 +1455,7 @@
       setElText('docTglSurat', formatIndoDate(tglSuratRaw));
 
       if (pejabatVal === 'sekkel') {
-        setElText('docJabatan', 'a.n. LURAH BLANDONGAN
-Sekretaris Kelurahan');
+        setElText('docJabatan', 'a.n. LURAH BLANDONGAN\nSekretaris Kelurahan');
         setElText('docPejabatNama', 'MASDUKI, SE. MM');
         setElText('docPejabatPangkat', 'Penata');
         setElText('docPejabatNip', 'NIP. 19811208 200311 1 001');
@@ -2055,8 +2054,7 @@ Sekretaris Kelurahan');
       // 3. Pastikan baris jabatan penandatangan (a.n. LURAH) pakai <br> agar tidak menyatu
       const jabEl = paperClone.querySelector('#docJabatan');
       if (jabEl) {
-        jabEl.innerHTML = jabEl.innerText.replace(/
-/g, '<br>');
+        jabEl.innerHTML = jabEl.innerText.replace(/\n/g, '<br>');
       }
 
       const htmlDoc = `
@@ -2153,8 +2151,7 @@ Sekretaris Kelurahan');
         `"${r.keperluan.replace(/"/g, '""')}"`,
         `"${r.pejabat}"`
       ]);
-      const csvContent = 'data:text/csv;charset=utf-8,﻿' + [headers.join(','), ...rows.map(e => e.join(','))].join('
-');
+      const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
       const link = document.createElement('a');
       link.setAttribute('href', encodeURI(csvContent));
       link.setAttribute('download', `Buku_Register_Lengkap_Blandongan_${new Date().toISOString().split('T')[0]}.csv`);
