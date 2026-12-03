@@ -1948,10 +1948,21 @@
       const origMinHeight = paper.style.minHeight;
       const origMargin = paper.style.margin;
 
+      const wrapper = document.getElementById('printWrapper');
+      const origWrapperOverflow = wrapper ? wrapper.style.overflowX : '';
+      const origWrapperPadding = wrapper ? wrapper.style.padding : '';
+
       try {
+        if (wrapper) {
+          wrapper.style.overflowX = 'visible';
+          wrapper.style.padding = '0';
+        }
+        window.scrollTo(0, 0);
+
         paper.style.boxShadow = 'none';
         paper.style.border = 'none';
         paper.style.margin = '0';
+        paper.style.width = '210mm';
         paper.style.minHeight = '296mm';
 
         const opt = {
@@ -1964,7 +1975,10 @@
             logging: false,
             scrollX: 0,
             scrollY: 0,
-            windowWidth: paper.scrollWidth
+            x: 0,
+            y: 0,
+            width: 794,
+            windowWidth: 1200
           },
           jsPDF: {
             unit: 'mm',
@@ -1980,6 +1994,10 @@
         console.error('PDF Export Error:', err);
         showToast('Gagal membuat PDF: ' + err.message, 'warning');
       } finally {
+        if (wrapper) {
+          wrapper.style.overflowX = origWrapperOverflow;
+          wrapper.style.padding = origWrapperPadding;
+        }
         paper.style.boxShadow = origBoxShadow;
         paper.style.border = origBorder;
         paper.style.minHeight = origMinHeight;
