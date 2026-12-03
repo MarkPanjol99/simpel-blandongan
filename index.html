@@ -1923,7 +1923,7 @@
       showToast('Data register dihapus', 'info');
     }
 
-    // UNDUH PDF LANGSUNG PRESISI 1 HALAMAN A4 (html2pdf.js)
+    // UNDUH PDF LANGSUNG PRESISI 1 HALAMAN A4 (ANTI TERPOTONG KIRI/KANAN)
     async function downloadDirectPdf(btnEl) {
       if (typeof html2pdf === 'undefined') {
         showToast('Library PDF sedang dimuat, silakan coba beberapa detik lagi.', 'warning');
@@ -1943,28 +1943,26 @@
         btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Membuat PDF...</span>';
       }
 
-      const origBoxShadow = paper.style.boxShadow;
-      const origBorder = paper.style.border;
-      const origMinHeight = paper.style.minHeight;
-      const origMargin = paper.style.margin;
+      // Buat container khusus di luar layar agar ukuran A4 (210mm) pas 100% tanpa terpengaruh layar HP/desktop
+      const cloneHost = document.createElement('div');
+      cloneHost.style.position = 'fixed';
+      cloneHost.style.left = '-9999px';
+      cloneHost.style.top = '0';
+      cloneHost.style.width = '210mm';
+      cloneHost.style.background = '#ffffff';
+      cloneHost.style.zIndex = '-1';
 
-      const wrapper = document.getElementById('printWrapper');
-      const origWrapperOverflow = wrapper ? wrapper.style.overflowX : '';
-      const origWrapperPadding = wrapper ? wrapper.style.padding : '';
+      const paperClone = paper.cloneNode(true);
+      paperClone.style.width = '210mm';
+      paperClone.style.minHeight = '296mm';
+      paperClone.style.margin = '0';
+      paperClone.style.boxShadow = 'none';
+      paperClone.style.border = 'none';
+
+      cloneHost.appendChild(paperClone);
+      document.body.appendChild(cloneHost);
 
       try {
-        if (wrapper) {
-          wrapper.style.overflowX = 'visible';
-          wrapper.style.padding = '0';
-        }
-        window.scrollTo(0, 0);
-
-        paper.style.boxShadow = 'none';
-        paper.style.border = 'none';
-        paper.style.margin = '0';
-        paper.style.width = '210mm';
-        paper.style.minHeight = '296mm';
-
         const opt = {
           margin: 0,
           filename: filename,
@@ -1974,11 +1972,7 @@
             useCORS: true,
             logging: false,
             scrollX: 0,
-            scrollY: 0,
-            x: 0,
-            y: 0,
-            width: 794,
-            windowWidth: 1200
+            scrollY: 0
           },
           jsPDF: {
             unit: 'mm',
@@ -1988,20 +1982,15 @@
           pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
         };
 
-        await html2pdf().set(opt).from(paper).save();
+        await html2pdf().set(opt).from(paperClone).save();
         showToast('File PDF A4 presisi berhasil diunduh!', 'success');
       } catch (err) {
         console.error('PDF Export Error:', err);
         showToast('Gagal membuat PDF: ' + err.message, 'warning');
       } finally {
-        if (wrapper) {
-          wrapper.style.overflowX = origWrapperOverflow;
-          wrapper.style.padding = origWrapperPadding;
+        if (cloneHost.parentNode) {
+          cloneHost.parentNode.removeChild(cloneHost);
         }
-        paper.style.boxShadow = origBoxShadow;
-        paper.style.border = origBorder;
-        paper.style.minHeight = origMinHeight;
-        paper.style.margin = origMargin;
         if (btnEl) {
           btnEl.disabled = false;
           btnEl.innerHTML = origHtml;
