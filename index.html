@@ -24,7 +24,7 @@
       border-top: 3.5px solid #000000;
       border-bottom: 1px solid #000000;
       height: 5px;
-      margin: 6px 0 14px 0;
+      margin: 6px 0 22px 0;
     }
     @media print {
       @page {
@@ -406,7 +406,7 @@
               <div class="kop-divider"></div>
 
               <!-- JUDUL & NOMOR SURAT -->
-              <div class="font-serif-doc" style="text-align: center; margin-top: 10px; margin-bottom: 16px;">
+              <div class="font-serif-doc" style="text-align: center; margin-top: 26px; margin-bottom: 18px;">
                 <div id="docTitle" style="font-size: 13.5pt; font-weight: bold; text-decoration: underline; letter-spacing: 0.4px; text-transform: uppercase;">SURAT PENGANTAR KTP</div>
                 <div style="font-size: 11.5pt; margin-top: 2px;">Nomor: <span id="docNoSurat">470 / 001 / 423.303.1 / 2026</span></div>
               </div>
@@ -1923,7 +1923,7 @@
       showToast('Data register dihapus', 'info');
     }
 
-    // UNDUH PDF LANGSUNG PRESISI 1 HALAMAN A4 (100% UTUH KIRI-KANAN & 1 HALAMAN)
+    // UNDUH PDF LANGSUNG PRESISI 1 HALAMAN A4 (MENGGUNAKAN WINDOWWIDTH: 1200 TANPA ZOOM)
     async function downloadDirectPdf(btnEl) {
       if (typeof html2pdf === 'undefined') {
         showToast('Library PDF sedang dimuat, silakan coba beberapa detik lagi.', 'warning');
@@ -1956,18 +1956,14 @@
       overlay.style.fontSize = '14px';
       overlay.innerHTML = 'Menyiapkan dokumen A4 presisi...';
 
-      // Gunakan CSS zoom agar seluruh elemen A4 (794px) pas di dalam lebar layar HP saat dipotret html2canvas
-      const vw = Math.max(document.documentElement.clientWidth || 360, window.innerWidth || 360);
-      const scaleFactor = vw < 820 ? (vw / 820) : 1;
-
+      // Render di dalam container berlebar penuh 1200px dengan posisi absolute di (0,0) dokumen
       const cloneHost = document.createElement('div');
-      cloneHost.style.position = 'fixed';
+      cloneHost.style.position = 'absolute';
       cloneHost.style.left = '0';
       cloneHost.style.top = '0';
-      cloneHost.style.width = '794px';
+      cloneHost.style.width = '1200px';
       cloneHost.style.background = '#ffffff';
       cloneHost.style.zIndex = '99998';
-      cloneHost.style.zoom = String(scaleFactor);
 
       const paperClone = paper.cloneNode(true);
       paperClone.style.width = '794px';
@@ -1983,7 +1979,11 @@
       document.body.appendChild(cloneHost);
       document.body.appendChild(overlay);
 
-      await new Promise(r => setTimeout(r, 120));
+      const origScrollX = window.scrollX;
+      const origScrollY = window.scrollY;
+      window.scrollTo(0, 0);
+
+      await new Promise(r => setTimeout(r, 150));
 
       try {
         const opt = {
@@ -1991,13 +1991,15 @@
           filename: filename,
           image: { type: 'jpeg', quality: 0.98 },
           html2canvas: {
-            scale: 2 / scaleFactor,
+            scale: 2,
             useCORS: true,
             logging: false,
             scrollX: 0,
             scrollY: 0,
             x: 0,
-            y: 0
+            y: 0,
+            width: 794,
+            windowWidth: 1200
           },
           jsPDF: {
             unit: 'mm',
@@ -2015,6 +2017,7 @@
       } finally {
         if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
         if (cloneHost.parentNode) cloneHost.parentNode.removeChild(cloneHost);
+        window.scrollTo(origScrollX, origScrollY);
         if (btnEl) {
           btnEl.disabled = false;
           btnEl.innerHTML = origHtml;
@@ -2075,7 +2078,7 @@
       const dividerEl = paperClone.querySelector('.kop-divider');
       if (dividerEl) {
         dividerEl.outerHTML = `
-          <table style="width: 100%; border-collapse: collapse; margin: 6px 0 14px 0;">
+          <table style="width: 100%; border-collapse: collapse; margin: 6px 0 22px 0;">
             <tr><td style="border-top: 3pt solid #000000; height: 2px; font-size: 1pt; line-height: 1pt;">&nbsp;</td></tr>
             <tr><td style="border-top: 1pt solid #000000; height: 2px; font-size: 1pt; line-height: 1pt;">&nbsp;</td></tr>
           </table>
