@@ -1943,12 +1943,11 @@
         btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Membuat PDF...</span>';
       }
 
-      // Overlay penutup agar proses render di koordinat (0,0) rapi dan tidak mengganggu tampilan HP
       const overlay = document.createElement('div');
       overlay.style.position = 'fixed';
       overlay.style.inset = '0';
-      overlay.style.background = 'rgba(15, 23, 42, 0.75)';
-      overlay.style.zIndex = '99998';
+      overlay.style.background = 'rgba(15, 23, 42, 0.85)';
+      overlay.style.zIndex = '99999';
       overlay.style.display = 'flex';
       overlay.style.alignItems = 'center';
       overlay.style.justifyContent = 'center';
@@ -1957,15 +1956,18 @@
       overlay.style.fontSize = '14px';
       overlay.innerHTML = 'Menyiapkan dokumen A4 presisi...';
 
-      // Container tepat di koordinat (0,0) dengan lebar standar A4 = 794px (210mm)
+      // Gunakan CSS zoom agar seluruh elemen A4 (794px) pas di dalam lebar layar HP saat dipotret html2canvas
+      const vw = Math.max(document.documentElement.clientWidth || 360, window.innerWidth || 360);
+      const scaleFactor = vw < 820 ? (vw / 820) : 1;
+
       const cloneHost = document.createElement('div');
       cloneHost.style.position = 'fixed';
       cloneHost.style.left = '0';
       cloneHost.style.top = '0';
       cloneHost.style.width = '794px';
       cloneHost.style.background = '#ffffff';
-      cloneHost.style.zIndex = '99997';
-      cloneHost.style.overflow = 'visible';
+      cloneHost.style.zIndex = '99998';
+      cloneHost.style.zoom = String(scaleFactor);
 
       const paperClone = paper.cloneNode(true);
       paperClone.style.width = '794px';
@@ -1981,8 +1983,7 @@
       document.body.appendChild(cloneHost);
       document.body.appendChild(overlay);
 
-      // Beri jeda 100ms agar browser selesai menghitung tata letak kloningan sebelum dipotret
-      await new Promise(r => setTimeout(r, 100));
+      await new Promise(r => setTimeout(r, 120));
 
       try {
         const opt = {
@@ -1990,15 +1991,13 @@
           filename: filename,
           image: { type: 'jpeg', quality: 0.98 },
           html2canvas: {
-            scale: 2,
+            scale: 2 / scaleFactor,
             useCORS: true,
             logging: false,
             scrollX: 0,
             scrollY: 0,
             x: 0,
-            y: 0,
-            width: 794,
-            windowWidth: 1024
+            y: 0
           },
           jsPDF: {
             unit: 'mm',
